@@ -74,12 +74,14 @@ For the pair: roughly $222 to $252 before shipping and tax. The tweeter switch t
 
 Prices are rough. Verify before purchase.
 
-## Status
+## Status (2026-12-06)
 
-- Design phase. Drivers and electronics locked in. Enclosure not yet designed.
-- No measurements yet.
+- All parts received except the Peerless woofers (expected within days).
+- UMIK-1 received; calibration files in `measurements/umik-1/`.
+- PCM1808 board 1 static test done: series 10 kΩ plus shunt capacitor to ground, matching the listing. Capacitor value not measured. Functional test still to do.
+- DSPi supports the PCM1808 directly as an I2S input (PCM1808 in slave, standard I2S mode, MCK at 256×), so the functional test can run on DSPi itself rather than a separate receiver program. The DSPi README shows PCM1808 data on GPIO 4 in its wiring section but lists GPIO 1 as the default I2S input pin in its table; check the pin in DSPi Console before wiring.
+- Enclosure and waveguide not designed yet. No acoustic measurements yet.
 - WinISD not yet run for the Peerless. Hand calculation at 1.5 L sealed: Qtc about 0.49, −3 dB about 101 Hz.
-- Waveguide for the tweeter is being considered for the baffle. Not designed yet.
 
 ## Open items
 
@@ -88,7 +90,6 @@ Prices are rough. Verify before purchase.
 1a. Design the baffle waveguide for the XT25SC40-04: throat matched to the ring diaphragm and clearing the phase plug, mouth size for a 3 kHz crossover, and a mounting method (printed clamp ring, bolted plate, or glued pocket).
 2. CAD enclosure at about 165 × 114 × 127 mm, with the internal volume checked and the driver cutouts placed.
 3. Confirm the Peerless woofer cutout and the XT25SC40-04 front diameter (about Ø44 mm) and depths on the actual parts. The Peerless drawing appears to show about Ø86.5 mm, which is hard to read and needs confirming. The Peerless is about 76 mm deep, so check that it leaves room for the amp and PSU inside the box.
-3a. Decide whether the tweeter gets a waveguide, and if so design it into the baffle, with time alignment in DSPi.
 4. Confirm the XT25SC40-04 response in the waveguide and the woofer response in the box with measurements.
 5. Check the IRM-60-24ST (109 × 52 × 33.5 mm, screw-terminal version) and PCM1808 board dimensions against the enclosure.
 6. TPA3116D2 input sensitivity and DSPi output gain, to avoid clipping.
