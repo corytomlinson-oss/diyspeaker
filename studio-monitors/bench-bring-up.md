@@ -13,7 +13,7 @@ The purple module has a known design flaw, documented by the DSPi project: the t
 - **Remove:** the two small tan parts directly below the two `103` resistors, between the resistors and the chip.
 - **Leave alone:** both `103` resistors, all five round cans, the three small tan parts on the other side of the chip, and the `101` resistor pack.
 - **How (blob method):** put flux on the capacitor. With a wide chisel tip, melt enough solder to cover the whole part, both ends at once. While it's all liquid, wipe the tip sideways and the capacitor comes off with the blob. Keep the blob off the resistor above. Clean up with solder wick, then isopropyl alcohol. Don't pry; that lifts pads.
-- **If it fails:** see "Fallback ADC boards" in `parts-list.md`.
+- **If it fails:** see "Fallback ADC boards" in `parts-list.md`. The speakers can also run from USB without an ADC; see the fallback section in `README.md`.
 - **Check:** no solder bridge between the empty pads, or from a pad to its neighbours. On the 20K range, each `103` should still read about 10 kΩ.
 
 ## Stage A: Pico 2 and DAC, playing from USB

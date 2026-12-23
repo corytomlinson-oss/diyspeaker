@@ -33,6 +33,7 @@ A DIY two-way active studio monitor built by Cory as a learning project, inspire
 - Estimated cost: about $111 to $126 per speaker (parts about $91, plus filament and misc.).
 - Stage: all parts in hand (2026-12-23). Next is `bench-bring-up.md`. The ordered open items are in README.md.
 - PCM1808 boards: known flaw, remove the two ceramic input capacitors. Both input resistors are 10 kΩ (`103`); there is no 1 MΩ part.
+- Fallback if the ADC rework fails: one Pico and two DACs run both speakers over USB, needing at most one ADC. See README.md. Not the main plan.
 - Tweeter needs a series protection capacitor, because DSPi's factory state is full range on both outputs.
 - Measurement gear to buy: UMIK-1 mic, 3.5 mm to RCA cable, multimeter, mic stand. USB interface is optional (timing loopback, impedance); use REW's acoustic timing reference instead. REW and WinISD are free.
 

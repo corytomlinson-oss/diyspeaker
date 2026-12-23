@@ -74,6 +74,27 @@ For the pair: roughly $222 to $252 before shipping and tax. The tweeter switch t
 
 Prices are rough. Verify before purchase.
 
+## Fallback: one Pico runs both speakers
+
+Use this only if the PCM1808 capacitor removal fails, or for a quick proof of concept. The main plan is still one full set of electronics per speaker.
+
+- **Input:** USB from a computer, which is DSPi's default input. It must be a computer or other USB host. A USB DAC won't work, because it and the Pico are both USB devices. DSPi also accepts S/PDIF from a TV or streamer through an optical receiver part or a suitable receiver circuit (3.3 V output only).
+- **Why one Pico:** with a Pico in each speaker, a computer sees two separate sound cards, which takes extra software for stereo and can drift out of sync.
+- **Outputs:** set slots 0 and 1 both to I2S, and enable outputs 3 and 4 (off by default).
+
+| DSPi output | DAC | Drives |
+|---|---|---|
+| Out 1 and 2 (slot 0, GPIO 6) | DAC 1 | Left woofer, left tweeter |
+| Out 3 and 4 (slot 1, GPIO 7) | DAC 2 | Right woofer, right tweeter |
+
+- Both DACs share BCK (GPIO 14) and LRCLK (GPIO 15). Keep the Pico and both DACs together, and run a shielded two-channel line-level cable to the second speaker's amp. Don't run the I2S wires between speakers.
+- **Routing:** left input to Out 1 and 2, right input to Out 3 and 4, with a crossover on each pair.
+- **Record player:** each PCM1808 board is stereo, so this layout needs only one working ADC for both speakers, fed from a phono preamp. If both boards fail, buy one replacement instead of two (see `parts-list.md`).
+- **Trade-off:** the speakers are no longer independent, because of the cable between them.
+- The tweeter protection capacitors and the rest of stage C in `bench-bring-up.md` still apply.
+
+Not tested yet.
+
 ## Status (2026-12-23)
 
 All parts are in hand. Nothing is built yet. **Next step: `bench-bring-up.md`, stage 0.**
