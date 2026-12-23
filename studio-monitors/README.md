@@ -74,26 +74,26 @@ For the pair: roughly $222 to $252 before shipping and tax. The tweeter switch t
 
 Prices are rough. Verify before purchase.
 
-## Status (2026-12-06)
+## Status (2026-12-23)
 
-- All parts received except the Peerless woofers (expected within days).
-- UMIK-1 received; calibration files in `measurements/umik-1/`.
-- PCM1808 board 1 static test done: series 10 kΩ plus shunt capacitor to ground, matching the listing. Capacitor value not measured. Functional test still to do.
-- DSPi supports the PCM1808 directly as an I2S input (PCM1808 in slave, standard I2S mode, MCK at 256×), so the functional test can run on DSPi itself rather than a separate receiver program. The DSPi README shows PCM1808 data on GPIO 4 in its wiring section but lists GPIO 1 as the default I2S input pin in its table; check the pin in DSPi Console before wiring.
-- Enclosure and waveguide not designed yet. No acoustic measurements yet.
-- WinISD not yet run for the Peerless. Hand calculation at 1.5 L sealed: Qtc about 0.49, −3 dB about 101 Hz.
+All parts are in hand. Nothing is built yet. **Next step: `bench-bring-up.md`, stage 0.**
 
-## Open items
+- **PCM1808 boards need rework.** DSPi's wiring diagram shows this same purple module and calls out a known flaw: the two ceramic input capacitors cut everything above about 200 Hz and should be removed.
+- DSPi supports this board directly, so no separate receiver program is needed.
+- Enclosure and waveguide are not designed. WinISD has not been run. No acoustic measurements yet.
+- Hand calculation at 1.5 L sealed: Qtc about 0.49, −3 dB about 101 Hz.
 
-1. WinISD sealed-box run at 1.5 L with the Peerless parameters.
-0a. Test the PCM1808 board's input filter (static and functional). Step-by-step guide: studio-monitors/pcm1808-board-test.md.
-1a. Design the baffle waveguide for the XT25SC40-04: throat matched to the ring diaphragm and clearing the phase plug, mouth size for a 3 kHz crossover, and a mounting method (printed clamp ring, bolted plate, or glued pocket).
-2. CAD enclosure at about 165 × 114 × 127 mm, with the internal volume checked and the driver cutouts placed.
-3. Confirm the Peerless woofer cutout and the XT25SC40-04 front diameter (about Ø44 mm) and depths on the actual parts. The Peerless drawing appears to show about Ø86.5 mm, which is hard to read and needs confirming. The Peerless is about 76 mm deep, so check that it leaves room for the amp and PSU inside the box.
-4. Confirm the XT25SC40-04 response in the waveguide and the woofer response in the box with measurements.
-5. Check the IRM-60-24ST (109 × 52 × 33.5 mm, screw-terminal version) and PCM1808 board dimensions against the enclosure.
-6. TPA3116D2 input sensitivity and DSPi output gain, to avoid clipping.
-7. Crossover check with measurements, and tweeter level match.
+## Open items, in order
+
+1. Bench bring-up of one speaker's electronics (`bench-bring-up.md`, stages 0, A, B), then the second set.
+2. Buy the missing small parts (see `parts-list.md`, "Missing parts").
+3. Measure the real parts with calipers: woofer frame, cutout and depth; tweeter front, depth and phase plug; amp, PSU, inlet and boards.
+4. **Resize the box.** The 165 × 114 × 127 mm reference is too small. From the woofer drawing, the frame is Ø105 mm, trimmed to 91 mm on two sides. That leaves about 60 mm of baffle height for the tweeter, but a waveguide that controls directivity at 3 kHz wants a mouth of about 110 mm (one wavelength is 114 mm). The electronics and woofer also take the net volume to roughly 1.1 L, not 1.5 L. About 220 × 120 × 150 mm outside still prints in one piece and gives roughly 2.5 L net. All are estimates.
+5. WinISD run at the new volume.
+6. Waveguide design: throat matched to the ring diaphragm and clear of the phase plug, about 110 mm mouth, and a mounting method. The generator in `floorstanding-tower/cad/waveguide_gen.py` is a starting point.
+7. Enclosure CAD, including airtight sealing around the inlet, RCA jack and switch, a 1 to 2 mm panel for the inlet, covered mains terminals, and heat from the PSU and amp in a sealed box. Use PETG or better; PLA softens at about 60 °C.
+8. Amp stage, tweeter protection, gain setting and mains wiring (`bench-bring-up.md`, stage C).
+9. Measurements: driver responses in the box, crossover, delay, level match.
 
 ## Sources
 

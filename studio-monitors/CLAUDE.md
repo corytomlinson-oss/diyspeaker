@@ -26,17 +26,23 @@ A DIY two-way active studio monitor built by Cory as a learning project, inspire
 
 ## Current state
 
-- Woofer: Peerless SLS-85S25CP04-04 (3.5" paper cone), $21.00. Datasheet on file. Back-ordered at the time of the decision.
+- Woofer: Peerless SLS-85S25CP04-04 (3.5" paper cone), $21.00. Datasheet on file. Frame Ø105 mm trimmed to 91 mm; bolt circle appears to be Ø96.5 mm.
 - Tweeter: Peerless by Tymphany XT25SC40-04 (1" ring radiator, faceplate-free), $18.00. Replaced the ND25FN-4 (out of stock long-term). Its "central waveguide" is the phase plug only; the baffle waveguide is still ours to design (the learning goal). Xmax 0.1 mm, so keep the crossover near 3 kHz. Spec sheet on file.
 - Crossover: LR4 at about 2.5 to 3 kHz, starting at 3 kHz, in DSPi.
-- Enclosure: sealed, 3D-printed, reference size about 165 × 114 × 127 mm, net volume target about 1.5 L.
+- Enclosure: sealed, 3D-printed, size open. The 165 × 114 × 127 mm reference is too small for the woofer plus a useful waveguide; about 220 × 120 × 150 mm is proposed, not agreed.
 - Estimated cost: about $111 to $126 per speaker (parts about $91, plus filament and misc.).
-- Open: WinISD run at 1.5 L, CAD enclosure, Peerless woofer cutout and XT25SC40-04 mounting dimensions, Peerless depth versus internal space, board dimensions, amp input level and DSPi output gain, crossover measurements, tweeter waveguide design.
+- Stage: all parts in hand (2026-12-23). Next is `bench-bring-up.md`. The ordered open items are in README.md.
+- PCM1808 boards: known flaw, remove the two ceramic input capacitors. Both input resistors are 10 kΩ (`103`); there is no 1 MΩ part.
+- Tweeter needs a series protection capacitor, because DSPi's factory state is full range on both outputs.
 - Measurement gear to buy: UMIK-1 mic, 3.5 mm to RCA cable, multimeter, mic stand. USB interface is optional (timing loopback, impedance); use REW's acoustic timing reference instead. REW and WinISD are free.
 
 ## Files
 
 - README.md: project overview, design decisions, costs, and open items. Keep this current when decisions change.
+- bench-bring-up.md: staged electronics build and test guide. Replaces the functional test in pcm1808-board-test.md.
+- parts-list.md: parts, sources, and missing items.
+- pcm1808-board-test.md: static test record.
+- measurements/: mic calibration and future measurements.
 - CLAUDE.md: this file.
 
 Add new files (calculations, WinISD exports, measurement logs, CAD notes) as separate files in this folder, not inside README.md.

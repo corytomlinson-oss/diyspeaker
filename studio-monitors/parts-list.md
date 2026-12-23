@@ -2,18 +2,20 @@
 
 Quantities are for the pair (two speakers) unless noted. Prices are from the checks noted below and change often, so confirm before ordering. "Verify" means the item hasn't been fully checked yet.
 
+All main parts were received by 2026-12-23. Status notes below date from ordering.
+
 Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 
 ## Drivers and audio electronics
 
 | Item | Qty | Price (approx.) | Where | Status |
 |---|---|---|---|---|
-| Peerless SLS-85S25CP04-04 woofer (3.5", 4 Ω) | 2 | $21.00 each | [Parts Express](https://www.parts-express.com/Peerless-SLS-85S25CP04-04-3-1-4-Paper-Cone-Woofer-4-Ohm-264-1600?quantity=1) (back-ordered about 2 weeks) | Chosen. Datasheet on file. |
+| Peerless SLS-85S25CP04-04 woofer (3.5", 4 Ω) | 2 | $21.00 each | [Parts Express](https://www.parts-express.com/Peerless-SLS-85S25CP04-04-3-1-4-Paper-Cone-Woofer-4-Ohm-264-1600?quantity=1)  | Chosen. Datasheet on file. |
 | Peerless by Tymphany XT25SC40-04 tweeter (1" ring radiator, faceplate-free, 4 Ω) | 2 | $18.00 each | [Parts Express 264-1642](https://www.parts-express.com/Peerless-XT25SC40-04-1-Ring-Radiator-XT-Tweeter-4-Ohm-264-1642?quantity=1) | Chosen. Spec sheet on file. Replaced the ND25FN-4 (out of stock). |
-| PCM1808 ADC module | 2 | Not verified | Amazon listing (link not saved) | Verify the input filter before use (see `pcm1808-board-test.md`) |
+| PCM1808 ADC module | 2 | Not verified | Amazon listing (link not saved) | Remove two capacitors before use (see `bench-bring-up.md`) |
 | Raspberry Pi Pico 2 | 2 | ~$5 each | Not verified | Verify |
 | PCM5102 I2S DAC breakout (Adafruit 6250 listing) | 2 | $4.95 each | [Adafruit](https://www.adafruit.com/product/6250) | Chosen |
-| TPA3116D2 stereo amp board (2 × 50 W) | 2 | $13.98 each | [Parts Express](https://parts-express.com/TPA3116D2-2x50W-Class-D-Stereo-Amplifier-Board-with-Volume-Control-320-699) (back-ordered) | Chosen |
+| TPA3116D2 stereo amp board (2 × 50 W) | 2 | $13.98 each | [Parts Express](https://parts-express.com/TPA3116D2-2x50W-Class-D-Stereo-Amplifier-Board-with-Volume-Control-320-699)  | Chosen |
 
 ## Power
 
@@ -58,14 +60,18 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 | Mic stand and tape measure | Local | |
 | REW and WinISD | Free | Software |
 
-## Open checks before ordering
+## Missing parts (found in the 2026-12-23 review)
 
-1. PCM1808 module: confirm the input network on the board (see `pcm1808-board-test.md`).
-2. Source, stock, and USD price for the IRM-60-24ST (Master Electronics or another non-Digi-Key seller).
-3. Digi-Key listing and stock for the 723W-BEL3BR51A inlet.
-4. US Digi-Key pricing for the TSR 3-2450N.
-5. Raspberry Pi Pico 2 source and price.
-6. Wire and terminal part numbers (screw-terminal ferrules, 18 AWG).
-7. Peerless cutout diameter (drawing appears to show about Ø86.5 mm) and XT25SC40-04 front diameter (about Ø44 mm) and depth (about 20.8 mm body, 32.6 mm overall), read from a small drawing.
-8. Confirm 3D-printed panel or insert for the inlet (1 to 2 mm thick, required by the 723W).
-9. Confirm the IRM-60-24ST mounting method and footprint (screw-terminal version is 109 × 52 × 33.5 mm) fits the enclosure.
+| Item | Qty | Why |
+|---|---|---|
+| 47 µF film or non-polar capacitor, 50 V or higher | 2 | Series protection for each tweeter |
+| Schottky diode, 1N5817 or similar | 2, plus spares | Lets the internal 5 V and USB both power the Pico safely |
+| Perfboard and small screw terminals | 1 set | The TSR 3-2450N is a bare 3-pin part and needs a board |
+| Resistors for an input divider | optional | Only if a source puts out 2 V RMS at full level |
+
+## Open checks
+
+1. Peerless cutout: the basket reads about Ø75.4 mm on the drawing, and Ø96.5 mm appears to be the bolt circle. The earlier "Ø86.5 mm cutout" was a misreading. Measure the part.
+2. XT25SC40-04 front diameter (about Ø44 mm) and depth. Measure the part.
+3. Inlet panel, 1 to 2 mm thick, for the 723W.
+4. Confirm the PSU received is the IRM-60-24**ST**, and the amp board is rated for a 24 V supply.

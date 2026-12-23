@@ -2,6 +2,8 @@
 
 Purpose: check whether the PCM1808 module has the low-pass input filter described in the seller's listing (10 kΩ resistor and 0.1 µF capacitor, cutoff about 159 Hz). If it does, the board needs rework before use. If it doesn't, the board can go into the build.
 
+> **Superseded 2026-12-23.** The question is settled: DSPi's wiring diagram identifies this module and says its two ceramic input capacitors are the wrong value and should be removed. Follow `bench-bring-up.md` instead of Part 2 here. The wiring table in Part 2 is incomplete (no SCK, no 3.3 V). Part 1 and the findings are kept as a record.
+
 This guide is written for a beginner. Read the whole guide before you start. If anything is unclear, stop and ask rather than guessing.
 
 ---
@@ -34,7 +36,7 @@ Look at the module and find these labels on the silkscreen (the white printed te
 
 - **RIN** and **LIN**: the right and left analog inputs. These are the pads where the signal goes in.
 - **GND**: ground. This is the common return for the whole circuit.
-- **3.3** and **+5V**: power pins. The 5 V pin is the input. The 3.3 V pin is an output from the board's regulator. Don't power the board from 3.3 V.
+- **3.3** and **+5V**: power pins. The board has no regulator, so it needs both supplies: 5 V on +5V and 3.3 V on a 3.3 pin. (Corrected 2026-12-23; this guide used to say 3.3 was an output.)
 - **BCK, OUT, LRC, SCK**: the digital pins. BCK is the bit clock, OUT is the data, LRC is the left/right clock, and SCK is the system clock.
 - **FMY, MD1, MDO**: mode pins. These set how the chip works. Check the silkscreen to see which pins are tied high or low on your board before you power it.
 
@@ -191,7 +193,7 @@ Meter: AstroAI AM33D. Probes: black in COM, red in VΩmA. Ohms range 20K. Contin
 - **Right pad of that capacitor to GND:** overload ("1"). Expected for a capacitor, which blocks DC.
 - **Right pad of that capacitor to one end of the 103 resistor (the end nearest it):** beeps. They share a node.
 
-**Conclusion (revised):** The layout matches the listing's low-pass filter: the 10 kΩ resistor (103) in series from the input node, then the capacitor under it from the filter node to ground. The capacitor's value (0.1 µF) is not measured, because the AM33D has no capacitance setting. The 1 MΩ resistor (105) is still unidentified and is a possible bias resistor. The functional test (Part 2) confirms the filter's behavior. Don't rework the board until that test is done.
+**Conclusion (revised):** The layout matches the listing's low-pass filter: the 10 kΩ resistor (103) in series from the input node, then the capacitor under it from the filter node to ground. The capacitor's value (0.1 µF) is not measured, because the AM33D has no capacitance setting. **Corrected 2026-12-23:** matching the listing means the board *has* the flawed filter, so it needs rework. There is no 1 MΩ `105` resistor; that was a misread photo. Both resistors are `103`, one per channel.
 
 **Note on the series capacitor:** The large electrolytic can under RIN is the series coupling capacitor. Its top tab is on the RIN net and its bottom tab is on the chip side. A capacitor blocks DC, so RIN-to-GND readings will be open even when a shunt exists on the chip side. Use the beeper to trace nets, and the ohms setting to measure resistors. Never remove this capacitor.
 
@@ -217,7 +219,7 @@ Copy this table into your notes or into the repo, and fill it in for each board.
 1. Power off and wait 1 minute.
 2. Take clear photos of the input area.
 3. Don't rework the board yet. Confirm the test results and the component values first.
-4. If the test confirms the filter, see the rework options in the README (Option A: 1 kΩ and 3.3 nF, or Option B: jumper the resistor and remove the shunt capacitor).
+4. If the test confirms the filter, remove the two ceramic capacitors as described in `bench-bring-up.md`, stage 0.
 5. Never remove the series coupling capacitor. It's needed for correct DC bias.
 
 ---
