@@ -64,10 +64,22 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 
 | Item | Qty | Why |
 |---|---|---|
-| 47 µF film or non-polar capacitor, 50 V or higher | 2 | Series protection for each tweeter |
-| Schottky diode, 1N5817 or similar | 2, plus spares | Lets the internal 5 V and USB both power the Pico safely |
-| Perfboard and small screw terminals | 1 set | The TSR 3-2450N is a bare 3-pin part and needs a board |
+| 47 µF film or non-polar capacitor, 50 V or higher | 2 | Series protection for each tweeter. **Bought:** 47 µF 100 V bipolar, pack of 2. Don't use ordinary polarized electrolytics. |
+| Schottky diode, 1N5817 or similar | 2, plus spares | Lets the internal 5 V and USB both power the Pico safely. **Bought:** 1N5817. Use only on the 5 V line (20 V rating). |
+| Solderable breadboards | 2 large, 2 mini | Large: Pico and signal wiring. Mini: 24 V to 5 V converter, diode, terminals. **Bought:** pack of 5 large and 2 mini. |
+| Screw terminals (2-pin, 5.08 mm) and female headers (2.54 mm) | 1 set | For the permanent boards. Still to buy. |
 | Resistors for an input divider | optional | Only if a source puts out 2 V RMS at full level |
+
+## Fallback ADC boards (only if the PCM1808 capacitor removal fails)
+
+Checked 2026-12-23. Neither has been tested with DSPi, which only documents wiring for the PCM1808. Buy one and test it before buying the second.
+
+| Option | Price seen | For | Watch out for |
+|---|---|---|---|
+| **1st choice: [Digilent Pmod I2S2](https://digilent.com/reference/pmod/pmodi2s2/start)** (part 410-379; CS5343 ADC plus CS4344 DAC) | £24.20 before tax at RS UK. US price not checked. | Well documented ([manual](https://reference.digilentinc.com/pmod/pmodi2s2/reference-manual)). Runs on 3.3 V. Jumper JP1 set to SLV gives slave mode. 3.5 mm jacks. | Costs more. Check its maximum input level. |
+| **2nd choice: WM8782S I2S ADC board** ([eBay example](https://www.ebay.com/itm/167527370256), also on Amazon) | $20.25 | DIP switch sets slave mode, no soldering. 3.5 mm or RCA input. | Must run from DSPi's master clock: move the jumper that disconnects its own crystal. [One builder](https://electro-dan.co.uk/electronics/ADAU1701_ADAU1401_dsp_info.aspx) had clicking until he did. Some listings add 6 dB of gain, so loud sources clip sooner. |
+
+Either board needs: slave mode, standard I2S format, and DSPi's 256× master clock from GPIO 13. Data goes to GPIO 4, BCK to GPIO 14, LRCLK to GPIO 15, all at 3.3 V logic. Avoid other cheap PCM1808 modules unless they're confirmed not to have the same filter flaw.
 
 ## Open checks
 
