@@ -15,7 +15,7 @@ A learning project: a pair of small DIY two-way active studio monitors, inspired
 - **Print limits:** Keep the longest side at or below about 230 mm, leaving margin for brims and warping. The Micro-C envelope (262 mm long) no longer applies because it won't fit the X1C.
 - **Reference size:** About 165 × 114 × 127 mm outside, based on the Passive Aggressive Mini kit. Final dimensions to be set in CAD.
 - **Walls:** 4 to 6 mm printed walls with internal ribs and damping. The earlier 1/2-inch (12.7 mm) wall target was for wood and is no longer used.
-- **Type:** Sealed. The port and passive radiator options were ruled out: a port tuned to a useful frequency needs a tube longer than the box, and a radiator adds parts and tuning work we don't need yet.
+- **Type:** Ported front box with a vented electronics space behind it (decided 2026-12-25). See "Enclosure direction" below. It was sealed until then.
 - **Volume:** Target about 1.5 L net after driver displacement, bracing, and electronics. With 5 mm walls, the gross internal volume at the reference size is about 1.9 L.
 - **Stiffness:** Printed plastic rings more than MDF. Use ribs and damping material to keep resonance down.
 
@@ -133,7 +133,7 @@ Simple lumped simulation from the datasheet values, not WinISD and not measured.
 
 ## Safety check of the box, first version (2026-12-25)
 
-Found by review and hand estimates. Nothing has been built or tested, and the check can miss things. None of these changes has been made yet.
+Found by review and hand estimates. Nothing has been built or tested, and the check can miss things. Items 1 to 3 went into the second version of the model the same day (M3 screws in metal inserts; a holder for a 70 °C thermal switch, which still has to be bought; V0 PETG for every printed part). With the vented rear, the estimated air rise is about 12, 24 and 33 °C at 8, 20 and 30 W.
 
 1. **Mains cover screws don't grip.** The holes are 2.6 mm for 2.5 mm screws. Change to bosses with M3 inserts, or thread-forming holes.
 2. **Heat in the sealed plastic box is limited only by software.** Estimated air rise: about 15 °C at 8 W of heat inside, 35 to 40 °C at 20 W, 55 to 60 °C at 30 W. PETG softens at roughly 70 to 80 °C. Add a 70 °C normally closed thermal cutoff (24 V DC, 5 A or more) in the +24 V wire near the amp heatsink, and run a supervised soak test with a temperature probe. The 15 V supply would also cut the heat.
@@ -146,10 +146,10 @@ Found by review and hand estimates. Nothing has been built or tested, and the ch
 1. Bench bring-up of one speaker's electronics (`bench-bring-up.md`, stages 0, A, B), then the second set.
 2. Buy the missing small parts (see `parts-list.md`, "Missing parts").
 3. Part dimensions are collected in `part-dimensions.md`. Still to do: find the inlet's fuse drawer, and print fit tests for the inlet and tweeter.
-4. Box layout, first version: 130 wide × 150 deep × 220 tall outside, about 2.8 L net, 5 mm walls, removable back panel carrying the PSU, amp and inlet, with a tray for the small boards and an enclosed mains cover. 3D model: [Studio monitor box](https://claude.ai/artifact/WaCVZmMSg1CFnqCbrsm8kR) (private to Cory). The waveguide in it is a first shape, not tuned. **Don't print the whole box yet.**
+4. Box layout, second version: 130 wide × 170 deep × 220 tall outside, about 1.9 L for the woofer, inner wall carrying the electronics, vented back cover. The port is being added next and will change the height. 3D model: [Studio monitor box](https://claude.ai/artifact/WaCVZmMSg1CFnqCbrsm8kR) (private to Cory). The waveguide in it is a first shape, not tuned. **Don't print the whole box yet.**
 5. WinISD run at the new volume.
 6. Waveguide design: throat matched to the ring diaphragm and clear of the phase plug, about 110 mm mouth, and a mounting method. The generator in `floorstanding-tower/cad/waveguide_gen.py` is a starting point.
-7. Enclosure CAD, including airtight sealing around the inlet, RCA jack and switch, a 1.5 mm panel for the inlet, covered mains terminals, and heat from the PSU and amp in a sealed box. Use flame-retardant (V0) PETG; PLA softens at about 60 °C.
+7. Enclosure CAD: airtight front box (gasket on the inner wall, sealed speaker-wire hole), vented rear cover, 1.5 mm panel for the inlet, enclosed mains wiring. Use flame-retardant (V0) PETG; PLA softens at about 60 °C.
 8. Amp stage, tweeter protection, gain setting and mains wiring (`bench-bring-up.md`, stage C).
 9. Measurements: driver responses in the box, crossover, delay, level match.
 

@@ -46,7 +46,7 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 - Polyfill or fiberfill (damping): only if secured behind the woofer, away from the amp, supply and mains cover
 - M3 standoffs and screws, local hardware store (check the IRM-60 mounting holes and fit inside the box)
 - Insulating sheet (Mylar or similar) under the PSU, only if the mounting surface is conductive
-- 3D printing filament: flame-retardant (V0) PETG, at least for the back panel, mains cover and tray. Not PLA. Price not checked.
+- 3D printing filament: flame-retardant (V0) PETG for every printed part. Not PLA. Price not checked.
 - Cable gland or strain relief for the mains cable, optional
 
 ## Measurement gear (one-time)
@@ -68,6 +68,8 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 | Schottky diode, 1N5817 or similar | 2, plus spares | Lets the internal 5 V and USB both power the Pico safely. **Bought:** 1N5817. Use only on the 5 V line (20 V rating). |
 | Solderable breadboards | 2 large, 2 mini | Large: Pico and signal wiring. Mini: 24 V to 5 V converter, diode, terminals. **Bought:** pack of 5 large and 2 mini. |
 | Screw terminals (2-pin, 5.08 mm) and female headers (2.54 mm) | 1 set | For the permanent boards. Still to buy. |
+| Thermal cutoff switch, normally closed, 70 °C, 24 V DC and 5 A or more | 2 | In the +24 V wire, above the amp heatsink. Still to choose. |
+| M3 heat-set inserts and M3 screws, including M3 × 12 for the PSU | 1 set | Enclosure. Counts to follow when the box design settles. |
 | Resistors for an input divider | optional | Only if a source puts out 2 V RMS at full level |
 
 ## Fallback ADC boards (only if the PCM1808 capacitor removal fails)
