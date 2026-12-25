@@ -104,11 +104,21 @@ All main parts are in hand. Both Pico 2 boards run DSPi v1.1.6, with output slot
 - Enclosure and waveguide are not designed. WinISD has not been run. No acoustic measurements yet.
 - Hand calculation at 1.5 L sealed: Qtc about 0.49, −3 dB about 101 Hz.
 
+## Open question: 24 V or 15 V supply (raised 2026-12-25)
+
+The amp board's guide gives 5 to 24 V working and **12 to 19 V recommended**. The IRM-60-24ST puts out 24 V ±2.5%, up to 24.6 V, so it can sit slightly over the board's maximum. The TPA3116D2 chip itself is rated to 26 V, so the likely weak point is the board's large capacitors.
+
+- **Check:** the voltage printed on the two large round capacitors. 35 V is comfortable. 25 V leaves almost no margin at 24.6 V.
+- **Alternative:** IRM-60-15ST, 15 V and 4 A, same case and wiring. The TSR 3-2450N buck accepts it.
+- **Cost of 15 V (hand calculation):** about 25 W into 4 Ω before clipping, close to the woofer's 30 W rating. That is about 97 dB at 1 m from the woofer, against about 98 dB at its 30 W limit. The extra voltage from 24 V is mostly unusable with this woofer.
+
+Don't connect the amp to 24 V until this is settled.
+
 ## Open items, in order
 
 1. Bench bring-up of one speaker's electronics (`bench-bring-up.md`, stages 0, A, B), then the second set.
 2. Buy the missing small parts (see `parts-list.md`, "Missing parts").
-3. Finish `part-dimensions.md`: both drivers are done (measured 2026-12-25). Amp, PSU, and inlet are still to do.
+3. Finish `part-dimensions.md`: only the amp's height and the inlet are left.
 4. **Resize the box.** The 165 × 114 × 127 mm reference is too small. From the woofer drawing, the frame is Ø105 mm, trimmed to 91 mm on two sides. That leaves about 60 mm of baffle height for the tweeter, but a waveguide that controls directivity at 3 kHz wants a mouth of about 110 mm (one wavelength is 114 mm). The electronics and woofer also take the net volume to roughly 1.1 L, not 1.5 L. About 220 × 120 × 150 mm outside still prints in one piece and gives roughly 2.5 L net. All are estimates.
 5. WinISD run at the new volume.
 6. Waveguide design: throat matched to the ring diaphragm and clear of the phase plug, about 110 mm mouth, and a mounting method. The generator in `floorstanding-tower/cad/waveguide_gen.py` is a starting point.

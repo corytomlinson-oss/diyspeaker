@@ -74,6 +74,7 @@ In DSPi Console: input source I2S; RX data GPIO 4 (check it, since the README's 
 
 These must be settled first:
 
+0. **Supply voltage.** The amp board is recommended for 12 to 19 V and has a 24 V maximum. See "Open question: 24 V or 15 V supply" in `README.md`.
 1. **Tweeter protection.** DSPi's factory state is flat, full range on both outputs. A lost or wrong preset would send bass and full power to a tweeter with 0.1 mm Xmax. Fit a series film or non-polar capacitor, about 47 µF, 50 V or higher (corner about 0.9 kHz, hand calculation), on each tweeter for good. DSPi EQ absorbs its small effect at the crossover.
 2. **Save the preset first:** I2S input, one input channel routed to both outputs, crossover, levels, limiter. Set it as the startup preset. Power-cycle and confirm it loads **with no computer attached** before a driver is connected.
 3. **Gain.** With the amp at 26 dB, a full-scale DAC signal (about 2.1 V RMS) asks for about 42 V RMS, but a 24 V supply clips near 17 V RMS. Hold the outputs at least 8 dB below full scale, and about 12 dB below to respect the woofer's 30 W (hand calculation).

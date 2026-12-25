@@ -34,6 +34,7 @@ A DIY two-way active studio monitor built by Cory as a learning project, inspire
 - Stage: all parts in hand (2026-12-23). Next is `bench-bring-up.md`. The ordered open items are in README.md.
 - PCM1808 boards: known flaw, remove the two ceramic input capacitors. Both input resistors are 10 kΩ (`103`); there is no 1 MΩ part.
 - Fallback if the ADC rework fails: one Pico and two DACs run both speakers over USB, needing at most one ADC. See README.md. Not the main plan.
+- OPEN: amp board is recommended for 12 to 19 V (24 V maximum), but the PSU bought is 24 V. Don't power the amp until settled; see README.md.
 - Tweeter needs a series protection capacitor, because DSPi's factory state is full range on both outputs.
 - Measurement gear to buy: UMIK-1 mic, 3.5 mm to RCA cable, multimeter, mic stand. USB interface is optional (timing loopback, impedance); use REW's acoustic timing reference instead. REW and WinISD are free.
 
@@ -41,6 +42,7 @@ A DIY two-way active studio monitor built by Cory as a learning project, inspire
 
 - README.md: project overview, design decisions, costs, and open items. Keep this current when decisions change.
 - bench-bring-up.md: staged electronics build and test guide. Replaces the functional test in pcm1808-board-test.md.
+- datasheets/: PDFs for the chosen parts. Add each new part's document here as it comes in.
 - part-dimensions.md: measured and datasheet dimensions for the enclosure CAD.
 - parts-list.md: parts, sources, and missing items.
 - pcm1808-board-test.md: static test record.
