@@ -108,7 +108,7 @@ All main parts are in hand. Both Pico 2 boards run DSPi v1.1.6, with output slot
 
 1. Bench bring-up of one speaker's electronics (`bench-bring-up.md`, stages 0, A, B), then the second set.
 2. Buy the missing small parts (see `parts-list.md`, "Missing parts").
-3. Measure the real parts with calipers: woofer frame, cutout and depth; tweeter front, depth and phase plug; amp, PSU, inlet and boards.
+3. Finish `part-dimensions.md`: both drivers are done (measured 2026-12-25). Amp, PSU, and inlet are still to do.
 4. **Resize the box.** The 165 × 114 × 127 mm reference is too small. From the woofer drawing, the frame is Ø105 mm, trimmed to 91 mm on two sides. That leaves about 60 mm of baffle height for the tweeter, but a waveguide that controls directivity at 3 kHz wants a mouth of about 110 mm (one wavelength is 114 mm). The electronics and woofer also take the net volume to roughly 1.1 L, not 1.5 L. About 220 × 120 × 150 mm outside still prints in one piece and gives roughly 2.5 L net. All are estimates.
 5. WinISD run at the new volume.
 6. Waveguide design: throat matched to the ring diaphragm and clear of the phase plug, about 110 mm mouth, and a mounting method. The generator in `floorstanding-tower/cad/waveguide_gen.py` is a starting point.

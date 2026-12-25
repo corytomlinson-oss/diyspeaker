@@ -41,6 +41,7 @@ A DIY two-way active studio monitor built by Cory as a learning project, inspire
 
 - README.md: project overview, design decisions, costs, and open items. Keep this current when decisions change.
 - bench-bring-up.md: staged electronics build and test guide. Replaces the functional test in pcm1808-board-test.md.
+- part-dimensions.md: measured and datasheet dimensions for the enclosure CAD.
 - parts-list.md: parts, sources, and missing items.
 - pcm1808-board-test.md: static test record.
 - measurements/: mic calibration and future measurements.
