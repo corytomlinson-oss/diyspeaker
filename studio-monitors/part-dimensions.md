@@ -103,6 +103,19 @@ Held by snap-in clips on the sides, no screws. Make the back wall 1.5 mm thick a
 | Outside dimension at the front | 11.1 (0.438") |
 | Overall length | about 21.8 (0.86", maker's drawing) |
 
+## Heat switch: Cantherm CS707025Y
+
+From the maker's R53 datasheet drawings.
+
+| Dimension | mm |
+|---|---|
+| Cap | 16.2 across, 12.3 deep |
+| Mounting ring | 29.5 long, holes 23.8 apart, 3.6 wide |
+| Blades | 6.3 × 0.8 |
+| Across the blade tips | about 39.6 (scaled) |
+
+The posts suit a ring at 45° to the blades, as drawn. A ring fixed at 90° or at the opposite 45° won't fit.
+
 ## Fit test
 
 Print a 1.5 mm thick test plate with the inlet cutout before printing a whole box.
