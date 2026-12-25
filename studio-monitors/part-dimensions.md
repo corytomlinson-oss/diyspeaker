@@ -93,6 +93,16 @@ Held by snap-in clips on the sides, no screws. Make the back wall 1.5 mm thick a
 | Mounting hole spacing | about 30 × 23 (scaled from the seller's picture; check with calipers) |
 | Mounting holes | about Ø3.5 (scaled) |
 
+## RCA jack: Switchcraft 3501FPX
+
+| Dimension | mm |
+|---|---|
+| Panel hole | 7.14 (0.281") |
+| Thread | 1/4-32, hex nut on the inside |
+| Maximum panel thickness | 4.8 (0.19", maker's drawing) |
+| Outside dimension at the front | 11.1 (0.438") |
+| Overall length | about 21.8 (0.86", maker's drawing) |
+
 ## Fit test
 
 Print a 1.5 mm thick test plate with the inlet cutout before printing a whole box.
