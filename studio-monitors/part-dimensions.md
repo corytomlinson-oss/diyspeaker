@@ -85,6 +85,14 @@ Held by snap-in clips on the sides, no screws. Make the back wall 1.5 mm thick a
 
 **Wiring note:** the drawing shows separate tabs for the inlet (L, N, E, fuse) and the switch (1A, 2A, 3B, 4B). They appear not to be joined inside, so short jumper wires are needed between them. Confirm with the meter, unplugged, when the mains procedure is written.
 
+## ADC: PCM1808 module (purple)
+
+| Dimension | mm |
+|---|---|
+| Board | 34 × 27 (seller's drawing, from Cory 2026-12-25) |
+| Mounting hole spacing | about 30 × 23 (scaled from the seller's picture; check with calipers) |
+| Mounting holes | about Ø3.5 (scaled) |
+
 ## Fit test
 
 Print a 1.5 mm thick test plate with the inlet cutout before printing a whole box.

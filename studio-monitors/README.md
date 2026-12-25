@@ -102,7 +102,7 @@ All main parts are in hand. Both Pico 2 boards run DSPi v1.1.6, with output slot
 - **PCM1808 boards need rework.** DSPi's wiring diagram shows this same purple module and calls out a known flaw: the two ceramic input capacitors cut everything above about 200 Hz and should be removed.
 - DSPi supports this board directly, so no separate receiver program is needed.
 - Enclosure and waveguide are not designed. WinISD has not been run. No acoustic measurements yet.
-- Hand calculation at 1.5 L sealed: Qtc about 0.49, −3 dB about 101 Hz.
+- **Corrected 2026-12-25:** the "−3 dB about 101 Hz" given here before was the box resonance (fc), not the −3 dB point. Hand calculation: at 1.5 L, Qtc 0.49, fc 101 Hz, −3 dB about 163 Hz. At the current 2.8 L, Qtc 0.43, fc 89 Hz, −3 dB about 171 Hz. Box volume barely moves it, so deeper bass needs DSPi EQ (at the cost of headroom) or a subwoofer.
 
 ## Supply voltage: staying at 24 V (decided 2026-12-25)
 
@@ -112,15 +112,25 @@ The amp board's guide gives 5 to 24 V working and 12 to 19 V recommended. The IR
 - Limit the woofer output in DSPi to respect its 30 W rating (`bench-bring-up.md`, stage C).
 - **If the amp runs hot or misbehaves at 24 V,** the fallback is the IRM-60-15ST: 15 V, 4 A, same case and wiring, and the buck converter accepts it. It gives about 25 W into 4 Ω before clipping, roughly 1 dB below the woofer's 30 W limit (hand calculation).
 
+## Safety check of the box, first version (2026-12-25)
+
+Found by review and hand estimates. Nothing has been built or tested, and the check can miss things. None of these changes has been made yet.
+
+1. **Mains cover screws don't grip.** The holes are 2.6 mm for 2.5 mm screws. Change to bosses with M3 inserts, or thread-forming holes.
+2. **Heat in the sealed plastic box is limited only by software.** Estimated air rise: about 15 °C at 8 W of heat inside, 35 to 40 °C at 20 W, 55 to 60 °C at 30 W. PETG softens at roughly 70 to 80 °C. Add a 70 °C normally closed thermal cutoff (24 V DC, 5 A or more) in the +24 V wire near the amp heatsink, and run a supervised soak test with a temperature probe. The 15 V supply would also cut the heat.
+3. **Only the back panel and mains cover are flame-retardant.** Print the tray and shell in V0 PETG too, drop the PA12 alternative, and never use PLA. Keep polyfill away from the amp, supply and mains.
+4. PSU mounting screws: M3 × 12. An M3 × 16 would come out through the back.
+5. Mains procedure must cover: fuse and switch in the live wire, every tab insulated, cover fitted before first power, unplug before opening. Have someone qualified check the wiring before it is first plugged in.
+
 ## Open items, in order
 
 1. Bench bring-up of one speaker's electronics (`bench-bring-up.md`, stages 0, A, B), then the second set.
 2. Buy the missing small parts (see `parts-list.md`, "Missing parts").
 3. Part dimensions are collected in `part-dimensions.md`. Still to do: find the inlet's fuse drawer, and print fit tests for the inlet and tweeter.
-4. **Resize the box.** The 165 × 114 × 127 mm reference is too small. From the woofer drawing, the frame is Ø105 mm, trimmed to 91 mm on two sides. That leaves about 60 mm of baffle height for the tweeter, but a waveguide that controls directivity at 3 kHz wants a mouth of about 110 mm (one wavelength is 114 mm). The electronics and woofer also take the net volume to roughly 1.1 L, not 1.5 L. About 220 × 120 × 150 mm outside still prints in one piece and gives roughly 2.5 L net. All are estimates.
+4. Box layout, first version: 130 wide × 150 deep × 220 tall outside, about 2.8 L net, 5 mm walls, removable back panel carrying the PSU, amp and inlet, with a tray for the small boards and an enclosed mains cover. 3D model: [Studio monitor box](https://claude.ai/artifact/WaCVZmMSg1CFnqCbrsm8kR) (private to Cory). The waveguide in it is a first shape, not tuned. **Don't print the whole box yet.**
 5. WinISD run at the new volume.
 6. Waveguide design: throat matched to the ring diaphragm and clear of the phase plug, about 110 mm mouth, and a mounting method. The generator in `floorstanding-tower/cad/waveguide_gen.py` is a starting point.
-7. Enclosure CAD, including airtight sealing around the inlet, RCA jack and switch, a 1.5 mm panel for the inlet, covered mains terminals, and heat from the PSU and amp in a sealed box. Use PETG or better; PLA softens at about 60 °C.
+7. Enclosure CAD, including airtight sealing around the inlet, RCA jack and switch, a 1.5 mm panel for the inlet, covered mains terminals, and heat from the PSU and amp in a sealed box. Use flame-retardant (V0) PETG; PLA softens at about 60 °C.
 8. Amp stage, tweeter protection, gain setting and mains wiring (`bench-bring-up.md`, stage C).
 9. Measurements: driver responses in the box, crossover, delay, level match.
 

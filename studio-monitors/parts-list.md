@@ -43,10 +43,10 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 
 ## Not on Digi-Key, or needs a local source
 
-- Polyfill or fiberfill (damping), local hardware or craft store
+- Polyfill or fiberfill (damping): only if secured behind the woofer, away from the amp, supply and mains cover
 - M3 standoffs and screws, local hardware store (check the IRM-60 mounting holes and fit inside the box)
 - Insulating sheet (Mylar or similar) under the PSU, only if the mounting surface is conductive
-- 3D printing filament (PLA or PETG), about $5 to $10 per box
+- 3D printing filament: flame-retardant (V0) PETG, at least for the back panel, mains cover and tray. Not PLA. Price not checked.
 - Cable gland or strain relief for the mains cable, optional
 
 ## Measurement gear (one-time)

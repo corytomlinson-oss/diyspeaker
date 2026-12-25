@@ -29,7 +29,7 @@ A DIY two-way active studio monitor built by Cory as a learning project, inspire
 - Woofer: Peerless SLS-85S25CP04-04 (3.5" paper cone), $21.00. Datasheet on file. Frame Ø105 mm trimmed to 91 mm; bolt circle appears to be Ø96.5 mm.
 - Tweeter: Peerless by Tymphany XT25SC40-04 (1" ring radiator, faceplate-free), $18.00. Replaced the ND25FN-4 (out of stock long-term). Its "central waveguide" is the phase plug only; the baffle waveguide is still ours to design (the learning goal). Xmax 0.1 mm, so keep the crossover near 3 kHz. Spec sheet on file.
 - Crossover: LR4 at about 2.5 to 3 kHz, starting at 3 kHz, in DSPi.
-- Enclosure: sealed, 3D-printed, size open. The 165 × 114 × 127 mm reference is too small for the woofer plus a useful waveguide; about 220 × 120 × 150 mm is proposed, not agreed.
+- Enclosure: sealed, 3D-printed, size open. The 165 × 114 × 127 mm reference is too small for the woofer plus a useful waveguide; the first 3D layout is 130 × 150 × 220 mm outside, about 2.8 L net. See README.md, including the safety findings.
 - Estimated cost: about $111 to $126 per speaker (parts about $91, plus filament and misc.).
 - Stage: all parts in hand (2026-12-23). Next is `bench-bring-up.md`. The ordered open items are in README.md.
 - PCM1808 boards: known flaw, remove the two ceramic input capacitors. Both input resistors are 10 kΩ (`103`); there is no 1 MΩ part.
