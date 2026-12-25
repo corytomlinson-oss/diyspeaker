@@ -44,6 +44,7 @@ A DIY two-way active studio monitor built by Cory as a learning project, inspire
 - bench-bring-up.md: staged electronics build and test guide. Replaces the functional test in pcm1808-board-test.md.
 - datasheets/: PDFs for the chosen parts. Add each new part's document here as it comes in, unless it says not to reproduce it: this repo is public.
 - part-dimensions.md: measured and datasheet dimensions for the enclosure CAD.
+- box-model/: draft STEP export of the whole box. Re-export it when the 3D model changes.
 - fit-tests/: STL and 3MF test pieces, with print directions and what to check.
 - parts-list.md: parts, sources, and missing items.
 - pcm1808-board-test.md: static test record.
