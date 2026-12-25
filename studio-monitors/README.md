@@ -141,6 +141,18 @@ Found by review and hand estimates. Nothing has been built or tested, and the ch
 4. PSU mounting screws: M3 × 12. An M3 × 16 would come out through the back.
 5. Mains procedure must cover: fuse and switch in the live wire, every tab insulated, cover fitted before first power, unplug before opening. Have someone qualified check the wiring before it is first plugged in.
 
+## Safety check of the ported, vented box (third version, 2026-12-25)
+
+From the model, datasheets and hand estimates. Nothing has been built or tested, and the check can miss things. It found no hazard that a good shop-bought speaker wouldn't have, **provided every instruction here is followed.** These points remain, and none has been changed in the model yet:
+
+1. **The 70 °C thermal switch is essential, not optional.** With the vents blocked, the air inside is estimated to reach about 80 °C, where PETG softens. It still has to be chosen and bought.
+2. **The PSU can be mounted upside down,** which would leave its mains terminals outside the cover. Mark "AC END DOWN" on the inner wall.
+3. **A gap of about 1.2 mm (up to about 3 mm with tolerances)** between the mains cover and the PSU case could let in a loose wire end. Add an overlapping lip, and tie the 24 V wires away.
+4. **Only DSPi limits woofer power.** The PSU can deliver about 60 W into a 30 W woofer. The IRM-60-15ST (15 V) would limit it to about 25 W in hardware, and puts the amp in its recommended range. If staying at 24 V, confirm the limiter loads after a power cycle before connecting drivers.
+5. **The inlet has three pins but no earth connection.** Label the back "double insulated, not earthed", and never attach metal parts to the mains side.
+
+Before first power: fit the thermal switch, find the inlet's fuse drawer, write and follow the mains procedure, and have someone qualified check the wiring.
+
 ## Open items, in order
 
 1. Bench bring-up of one speaker's electronics (`bench-bring-up.md`, stages 0, A, B), then the second set.
