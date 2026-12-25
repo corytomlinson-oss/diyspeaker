@@ -2,7 +2,7 @@
 
 Quantities are for the pair (two speakers) unless noted. Prices are from the checks noted below and change often, so confirm before ordering. "Verify" means the item hasn't been fully checked yet.
 
-All main parts were received by 2026-12-23. Status notes below date from ordering.
+Main parts were received by 2026-12-23. The 24 V supplies were then returned. Still being ordered (2026-12-25): 15 V supplies, thermal switches, RCA jacks and push-on connectors. Status notes below date from ordering.
 
 Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 
@@ -22,7 +22,7 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 | Item | Qty | Price (approx.) | Where | Status |
 |---|---|---|---|---|
 | Mean Well IRM-60-15ST PSU (15 V, 4 A, 60 W, screw terminals, Class II) | 2 | $17.30 each | Digi-Key 1866-3066-ND | Chosen 2026-12-25, being ordered. Replaces the IRM-60-24ST (returned). Must be the **ST** version. |
-| Traco Power TSR 3-2450N, 24 V to 5 V buck module (3 A) | 2 | $12.53 each (CAD, Digi-Key Canada) | [Digi-Key (Canada)](https://www.digikey.ca/en/products/detail/traco-power/TSR-3-2450N/25903120) | Chosen. Check the US Digi-Key page for USD pricing. |
+| Traco Power TSR 3-2450N, buck module, 15 V to 5 V here (3 A) | 2 | $12.53 each (CAD, Digi-Key Canada) | [Digi-Key (Canada)](https://www.digikey.ca/en/products/detail/traco-power/TSR-3-2450N/25903120) | Chosen. Check the US Digi-Key page for USD pricing. |
 | Panel-mount IEC C14 inlet with switch and fuse holder, 1 to 2 mm panel (Qualtek/Mean Well 723W-BEL3BR51A) | 2 | Not checked | Digi-Key: search "723W-BEL3BR51A" | Chosen. Unchanged by the PSU switch: the speaker still needs a mains inlet, switch, and fuse holder. Datasheet on file. Verify the Digi-Key listing. |
 | Bel Fuse 5HT 2-R, 2 A slow-blow, 5×20 mm, 250 V | 4 | Not checked | [Digi-Key 5923-5HT2-R-ND](https://www.digikey.com/en/products/detail/bel-fuse-inc/5ht-2-r/1008982) | Chosen. Two per speaker. |
 | IEC C14 power cord (US, 3-prong) | 2 | Not checked | Digi-Key or local | Verify. The IRM-60 is Class II, so the cord's earth pin is not used by the PSU. A 3-prong cord is still the normal choice. |
@@ -31,8 +31,8 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 
 | Item | Qty | Notes | Status |
 |---|---|---|---|
-| 18 AWG stranded wire, red, black, and green | 1 roll each | Mains live and neutral (inlet to PSU), 24 V and ground runs. Green is only needed if you bond the inlet's earth terminal to something. | Verify |
-| Ring or spade terminals for the IRM-60 screw terminals, sized for 18 AWG, with insulating sleeves | 1 kit | Mains L and N into the PSU, DC +24 V and −V out. | Verify |
+| 18 AWG stranded wire, red, black, and green | 1 roll each | Mains live and neutral (inlet to PSU), 15 V and ground runs. Mains wire must be rated for at least 300 V. Green is only needed if you bond the inlet's earth terminal to something. | Verify |
+| Ring or spade terminals for the IRM-60 screw terminals, sized for 18 AWG, with insulating sleeves | 1 kit | Mains L and N into the PSU, DC +15 V and −V out. | Verify |
 | Switchcraft 3501FPX RCA jack, front panel mount | 2 | One per speaker. [Digi-Key SC1319-ND](https://www.digikey.com/en/products/detail/switchcraft-inc/3501FPX/1217818), about $3.47 each. 7.14 mm (0.281") hole, hex nut included, solder terminals. Its sleeve touches the panel, which is fine in a plastic box. | Recommended 2026-12-25 |
 | Driver gasket tape (thin foam) | 1 roll | Seals the woofer and tweeter to the printed baffle so the sealed box doesn't leak. | Have it already |
 | Shielded signal wire, 24 AWG | 1 roll | RCA to ADC, DAC to amp | Verify |
@@ -66,7 +66,7 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 |---|---|---|
 | 47 µF film or non-polar capacitor, 50 V or higher | 2 | Series protection for each tweeter. **Bought:** 47 µF 100 V bipolar, pack of 2. Don't use ordinary polarized electrolytics. |
 | Schottky diode, 1N5817 or similar | 2, plus spares | Lets the internal 5 V and USB both power the Pico safely. **Bought:** 1N5817. Use only on the 5 V line (20 V rating). |
-| Solderable breadboards | 2 large, 2 mini | Large: Pico and signal wiring. Mini: 24 V to 5 V converter, diode, terminals. **Bought:** pack of 5 large and 2 mini. |
+| Solderable breadboards | 2 large, 2 mini | Large: Pico and signal wiring. Mini: 15 V to 5 V converter, diode, terminals. **Bought:** pack of 5 large and 2 mini. |
 | Screw terminals (2-pin, 5.08 mm) and female headers (2.54 mm) | 1 set | For the permanent boards. Still to buy. |
 | Cantherm CS707025Y thermal switch (normally closed, 70 °C, 10 A at 24 V DC) | 2 | [Digi-Key 317-1523-ND](https://www.digikey.com/en/products/detail/cantherm/CS707025Y/2195537), $5.38 each, being ordered. In the PSU's + output wire, above the amp heatsink. Not the CS707015Y, which is normally open. |
 | Insulated female push-on connectors, 18 AWG | 10 of 0.250", 25 of 0.187" | 0.250" for the thermal switch: TE 2-520184-2, Digi-Key A27817-ND. 0.187" for the inlet: TE 2-520194-2, A27806-ND, for 0.8 mm thick tabs. Measure the inlet tab first: if it is 0.5 mm, use Molex 0190020007 (WM18746CT-ND). The woofer's tabs are 0.5 mm, so the 0.8 mm type is too loose there. |

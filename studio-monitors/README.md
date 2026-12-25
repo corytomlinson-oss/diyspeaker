@@ -13,10 +13,10 @@ A learning project: a pair of small DIY two-way active studio monitors, inspired
 ## Enclosure
 
 - **Print limits:** Keep the longest side at or below about 230 mm, leaving margin for brims and warping. The Micro-C envelope (262 mm long) no longer applies because it won't fit the X1C.
-- **Reference size:** About 165 × 114 × 127 mm outside, based on the Passive Aggressive Mini kit. Final dimensions to be set in CAD.
-- **Walls:** 4 to 6 mm printed walls with internal ribs and damping. The earlier 1/2-inch (12.7 mm) wall target was for wood and is no longer used.
+- **Current size:** 130 wide × 170 deep × 230 mm tall outside (third layout). Earlier reference sizes no longer apply.
+- **Walls:** Printed plastic, sized in the 3D model. The earlier 1/2-inch (12.7 mm) wall target was for wood and is no longer used.
 - **Type:** Ported front box with a vented electronics space behind it (decided 2026-12-25). See "Enclosure direction" below. It was sealed until then.
-- **Volume:** Target about 1.5 L net after driver displacement, bracing, and electronics. With 5 mm walls, the gross internal volume at the reference size is about 1.9 L.
+- **Volume:** About 1.89 L net for the woofer, from the 3D model.
 - **Stiffness:** Printed plastic rings more than MDF. Use ribs and damping material to keep resonance down.
 
 ## Signal chain (per speaker)
@@ -27,7 +27,7 @@ A learning project: a pair of small DIY two-way active studio monitors, inspired
 4. TPA3116D2 class D amplifier (2 × 50 W board), one channel per driver, 26 dB gain.
 5. Mean Well IRM-60-15ST screw-terminal Class II power supply (15 V, 4 A, 60 W, single output).
 
-The PSU is Class II (no FG pin), so it needs no earth bond to the enclosure. The panel inlet's earth terminal is not used by the PSU. Signal ground stays separate. The PSU was switched from the EPS-65-24-C (Class I, JST connectors, 2.71 A) to the IRM-60-24ST: it has screw terminals, lower ripple (150 mVp-p vs 240 mVp-p), and is easier to source outside Digi-Key. Its 2.5 A output is slightly below the EPS-65's 2.71 A, which is still enough for this design.
+The PSU is Class II (no FG pin), so it needs no earth bond to the enclosure. The panel inlet's earth terminal is not used by the PSU. Signal ground stays separate. Earlier choices were the EPS-65-24-C and then the 24 V IRM-60-24ST. See "Supply voltage" below for why it is now 15 V.
 
 ## Drivers
 
@@ -97,12 +97,12 @@ Not tested yet.
 
 ## Status (2026-12-25)
 
-All main parts are in hand. Both Pico 2 boards run DSPi v1.1.6, with output slot 0 set to I2S and saved to a preset (board 1's ID is 7CF5702A). Jumper wires, soldering supplies, and small parts are on order. **Next step: wire the first DAC (`bench-bring-up.md`, stage A, step 3).** Stage 0 can be done any time before stage B.
+All main parts are in hand except the 15 V supplies, heat switches and RCA jacks, which are being ordered from Digi-Key (see `parts-list.md`). Both Pico 2 boards run DSPi v1.1.6, with output slot 0 set to I2S and saved to a preset (board 1's ID is 7CF5702A). Jumper wires, soldering supplies, and small parts are on order. **Next step: wire the first DAC (`bench-bring-up.md`, stage A, step 3).** Stage 0 can be done any time before stage B.
 
 - **PCM1808 boards need rework.** DSPi's wiring diagram shows this same purple module and calls out a known flaw: the two ceramic input capacitors cut everything above about 200 Hz and should be removed.
 - DSPi supports this board directly, so no separate receiver program is needed.
-- Enclosure and waveguide are not designed. WinISD has not been run. No acoustic measurements yet.
-- **Corrected 2026-12-25:** the "−3 dB about 101 Hz" given here before was the box resonance (fc), not the −3 dB point. Hand calculation: at 1.5 L, Qtc 0.49, fc 101 Hz, −3 dB about 163 Hz. At the current 2.8 L, Qtc 0.43, fc 89 Hz, −3 dB about 171 Hz. Box volume barely moves it, so deeper bass needs DSPi EQ (at the cost of headroom) or a subwoofer.
+- The box has a third 3D layout, and its fit-test prints are ready in `fit-tests/` but not printed yet. The waveguide is an untuned first shape. WinISD has not been run. No acoustic measurements yet.
+- **Corrected 2026-12-25:** the "−3 dB about 101 Hz" given here before was the box resonance (fc), not the −3 dB point. Hand calculation: at 1.5 L, Qtc 0.49, fc 101 Hz, −3 dB about 163 Hz. At 2.8 L (an earlier sealed layout), Qtc 0.43, fc 89 Hz, −3 dB about 171 Hz. Box volume barely moves it, so deeper bass needs DSPi EQ (at the cost of headroom) or a subwoofer. That is why the box is now ported.
 
 ## Supply voltage: 15 V (changed 2026-12-25)
 
@@ -145,13 +145,13 @@ Found by review and hand estimates. Nothing has been built or tested, and the ch
 
 ## Safety check of the ported, vented box (third version, 2026-12-25)
 
-From the model, datasheets and hand estimates. Nothing has been built or tested, and the check can miss things. It found no hazard that a good shop-bought speaker wouldn't have, **provided every instruction here is followed.** These points remain, and none has been changed in the model yet:
+From the model, datasheets and hand estimates. Nothing has been built or tested, and the check can miss things. It found no hazard that a good shop-bought speaker wouldn't have, **provided every instruction here is followed.** Points 2, 3 and 5 were added to the model later the same day. They have not been printed or tested:
 
 1. **The 70 °C thermal switch is essential, not optional.** With the vents blocked, the air inside is estimated to reach about 80 °C, where PETG softens. **Chosen: Cantherm CS707025Y** (normally closed, 70 °C ±5 °C, 10 A at 24 V DC).
-2. **The PSU can be mounted upside down,** which would leave its mains terminals outside the cover. Mark "AC END DOWN" on the inner wall.
-3. **A gap of about 1.2 mm (up to about 3 mm with tolerances)** between the mains cover and the PSU case could let in a loose wire end. Add an overlapping lip, and tie the 24 V wires away.
+2. **The PSU can be mounted upside down,** which would leave its mains terminals outside the cover. The inner wall is now marked "AC END DOWN".
+3. **A gap of about 1.2 mm (up to about 3 mm with tolerances)** between the mains cover and the PSU case could let in a loose wire end. The cover now has an overlapping lip. Tie the supply's output wires away from it.
 4. **Woofer power.** Resolved 2026-12-25 by switching to the 15 V supply, which limits it to about 25 W in hardware. Keep a DSPi limit as well.
-5. **The inlet has three pins but no earth connection.** Label the back "double insulated, not earthed", and never attach metal parts to the mains side.
+5. **The inlet has three pins but no earth connection.** The back now carries a label saying so. Never attach metal parts to the mains side.
 
 Before first power: fit the thermal switch, find the inlet's fuse drawer, write and follow the mains procedure, and have someone qualified check the wiring.
 
@@ -159,7 +159,7 @@ Before first power: fit the thermal switch, find the inlet's fuse drawer, write 
 
 1. Bench bring-up of one speaker's electronics (`bench-bring-up.md`, stages 0, A, B), then the second set.
 2. Buy the missing small parts (see `parts-list.md`, "Missing parts").
-3. Part dimensions are collected in `part-dimensions.md`. Still to do: find the inlet's fuse drawer, and print fit tests for the inlet and tweeter.
+3. Part dimensions are collected in `part-dimensions.md`. Still to do: find the inlet's fuse drawer, print and check the pieces in `fit-tests/`, and measure the DAC's mounting-hole spacing.
 4. Box layout, third version (2026-12-25): ported, 130 wide × 170 deep × 230 tall outside, about 1.89 L net for the woofer, inner wall carrying the electronics, vented back cover. 3D model: [Studio monitor box](https://claude.ai/artifact/WaCVZmMSg1CFnqCbrsm8kR) (private to Cory). The waveguide in it is a first shape, not tuned. **Don't print the whole box yet.** **Update, same day:** the heat switch now mounts by its ring on two posts above the amp (two M3 × 8 screws), and the back cover fits the Switchcraft 3501FPX. Eight fit-test prints are in `fit-tests/`; none has been printed yet.
 5. WinISD run at the new volume.
 6. Waveguide design: throat matched to the ring diaphragm and clear of the phase plug, about 110 mm mouth, and a mounting method. The generator in `floorstanding-tower/cad/waveguide_gen.py` is a starting point.
@@ -177,7 +177,7 @@ Before first power: fit the thermal switch, find the inlet's fuse drawer, write 
 - PCM5102 DAC: Adafruit (price).
 - Raspberry Pi Pico 2: Core Electronics (price).
 - PCM1808 board: Fruugo (price, currency not confirmed).
-- Mean Well IRM-60-24ST: Mean Well IRM-60 spec sheet (attached PDF, 2025-11-21), Master Electronics listing (about $17.30 USD, price to re-check).
+- Mean Well IRM-60-15ST: Mean Well IRM-60 spec sheet (attached PDF, 2025-11-21), Digi-Key 1866-3066-ND ($17.30, from user).
 - Bambu Lab X1C build volume: MakeItLabs wiki (256 × 256 × 256 mm).
 - DSP: WeebLabs DSPi (github.com/WeebLabs/DSPi).
 
