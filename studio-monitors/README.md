@@ -104,15 +104,13 @@ All main parts are in hand. Both Pico 2 boards run DSPi v1.1.6, with output slot
 - Enclosure and waveguide are not designed. WinISD has not been run. No acoustic measurements yet.
 - Hand calculation at 1.5 L sealed: Qtc about 0.49, −3 dB about 101 Hz.
 
-## Open question: 24 V or 15 V supply (raised 2026-12-25)
+## Supply voltage: staying at 24 V (decided 2026-12-25)
 
-The amp board's guide gives 5 to 24 V working and **12 to 19 V recommended**. The IRM-60-24ST puts out 24 V ±2.5%, up to 24.6 V, so it can sit slightly over the board's maximum. The TPA3116D2 chip itself is rated to 26 V, so the likely weak point is the board's large capacitors.
+The amp board's guide gives 5 to 24 V working and 12 to 19 V recommended. The IRM-60-24ST puts out 24 V ±2.5%, up to 24.6 V. That's acceptable: the TPA3116D2 chip is rated to 26 V, and the board's large capacitors are marked 1000 µF 35 V (checked from a photo).
 
-- **Check:** the voltage printed on the two large round capacitors. 35 V is comfortable. 25 V leaves almost no margin at 24.6 V.
-- **Alternative:** IRM-60-15ST, 15 V and 4 A, same case and wiring. The TSR 3-2450N buck accepts it.
-- **Cost of 15 V (hand calculation):** about 25 W into 4 Ω before clipping, close to the woofer's 30 W rating. That is about 97 dB at 1 m from the woofer, against about 98 dB at its 30 W limit. The extra voltage from 24 V is mostly unusable with this woofer.
-
-Don't connect the amp to 24 V until this is settled.
+- **Before connecting the amp,** measure the supply's output with nothing attached. It should read 23.4 to 24.6 V. Don't connect the amp if it's higher.
+- Limit the woofer output in DSPi to respect its 30 W rating (`bench-bring-up.md`, stage C).
+- **If the amp runs hot or misbehaves at 24 V,** the fallback is the IRM-60-15ST: 15 V, 4 A, same case and wiring, and the buck converter accepts it. It gives about 25 W into 4 Ω before clipping, roughly 1 dB below the woofer's 30 W limit (hand calculation).
 
 ## Open items, in order
 
