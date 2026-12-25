@@ -118,7 +118,7 @@ Replaces the earlier sealed-only decision, which was made with a different woofe
 
 - **Front:** an airtight box for the woofer and waveguide, closed by an inner wall, with a folded slot port opening below the woofer.
 - **Rear:** the electronics mount to the inner wall, behind a vented back cover. The mains cover stays.
-- **Port target:** about 1.8 L net, tuned to 65 to 70 Hz, port area about that of a 25 mm circle, about 15 to 17 cm long.
+- **Port as drawn:** two slots, 36 × 7 mm each, side by side below the woofer; effective length about 166 mm, folded along the floor and up the inner wall. Calculated tuning about 69 Hz with 1.89 L net. Block print supports inside the port, because they couldn't be removed.
 
 | Simulated, about 1.8 L, before EQ | Sealed | Ported |
 |---|---|---|
@@ -146,7 +146,7 @@ Found by review and hand estimates. Nothing has been built or tested, and the ch
 1. Bench bring-up of one speaker's electronics (`bench-bring-up.md`, stages 0, A, B), then the second set.
 2. Buy the missing small parts (see `parts-list.md`, "Missing parts").
 3. Part dimensions are collected in `part-dimensions.md`. Still to do: find the inlet's fuse drawer, and print fit tests for the inlet and tweeter.
-4. Box layout, second version: 130 wide × 170 deep × 220 tall outside, about 1.9 L for the woofer, inner wall carrying the electronics, vented back cover. The port is being added next and will change the height. 3D model: [Studio monitor box](https://claude.ai/artifact/WaCVZmMSg1CFnqCbrsm8kR) (private to Cory). The waveguide in it is a first shape, not tuned. **Don't print the whole box yet.**
+4. Box layout, third version (2026-12-25): ported, 130 wide × 170 deep × 230 tall outside, about 1.89 L net for the woofer, inner wall carrying the electronics, vented back cover. 3D model: [Studio monitor box](https://claude.ai/artifact/WaCVZmMSg1CFnqCbrsm8kR) (private to Cory). The waveguide in it is a first shape, not tuned. **Don't print the whole box yet.**
 5. WinISD run at the new volume.
 6. Waveguide design: throat matched to the ring diaphragm and clear of the phase plug, about 110 mm mouth, and a mounting method. The generator in `floorstanding-tower/cad/waveguide_gen.py` is a starting point.
 7. Enclosure CAD: airtight front box (gasket on the inner wall, sealed speaker-wire hole), vented rear cover, 1.5 mm panel for the inlet, enclosed mains wiring. Use flame-retardant (V0) PETG; PLA softens at about 60 °C.
