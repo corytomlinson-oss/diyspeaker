@@ -21,7 +21,7 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 
 | Item | Qty | Price (approx.) | Where | Status |
 |---|---|---|---|---|
-| Mean Well IRM-60-24ST PSU (24 V, 2.5 A, 60 W, screw terminals, Class II) | 2 | About $17.30 each (Master Electronics listing, USD) | Master Electronics (link not saved). Digi-Key 1866-3068-ND is listed with a 17-week lead time, so it is not the first choice. | Chosen. Datasheet on file. Verify stock and price before ordering. |
+| Mean Well IRM-60-15ST PSU (15 V, 4 A, 60 W, screw terminals, Class II) | 2 | $17.30 each | Digi-Key 1866-3066-ND | Chosen 2026-12-25, being ordered. Replaces the IRM-60-24ST (returned). Must be the **ST** version. |
 | Traco Power TSR 3-2450N, 24 V to 5 V buck module (3 A) | 2 | $12.53 each (CAD, Digi-Key Canada) | [Digi-Key (Canada)](https://www.digikey.ca/en/products/detail/traco-power/TSR-3-2450N/25903120) | Chosen. Check the US Digi-Key page for USD pricing. |
 | Panel-mount IEC C14 inlet with switch and fuse holder, 1 to 2 mm panel (Qualtek/Mean Well 723W-BEL3BR51A) | 2 | Not checked | Digi-Key: search "723W-BEL3BR51A" | Chosen. Unchanged by the PSU switch: the speaker still needs a mains inlet, switch, and fuse holder. Datasheet on file. Verify the Digi-Key listing. |
 | Bel Fuse 5HT 2-R, 2 A slow-blow, 5×20 mm, 250 V | 4 | Not checked | [Digi-Key 5923-5HT2-R-ND](https://www.digikey.com/en/products/detail/bel-fuse-inc/5ht-2-r/1008982) | Chosen. Two per speaker. |
@@ -68,7 +68,8 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 | Schottky diode, 1N5817 or similar | 2, plus spares | Lets the internal 5 V and USB both power the Pico safely. **Bought:** 1N5817. Use only on the 5 V line (20 V rating). |
 | Solderable breadboards | 2 large, 2 mini | Large: Pico and signal wiring. Mini: 24 V to 5 V converter, diode, terminals. **Bought:** pack of 5 large and 2 mini. |
 | Screw terminals (2-pin, 5.08 mm) and female headers (2.54 mm) | 1 set | For the permanent boards. Still to buy. |
-| Thermal cutoff switch, normally closed, 70 °C, 24 V DC and 5 A or more | 2 | In the +24 V wire, above the amp heatsink. Still to choose. |
+| Cantherm CS707025Y thermal switch (normally closed, 70 °C, 10 A at 24 V DC) | 2 | [Digi-Key 317-1523-ND](https://www.digikey.com/en/products/detail/cantherm/CS707025Y/2195537), $5.38 each, being ordered. In the PSU's + output wire, above the amp heatsink. Not the CS707015Y, which is normally open. |
+| Insulated female push-on connectors, 18 AWG: 0.250" for the thermal switch, 0.187" for the inlet | 1 pack each | The two sizes aren't interchangeable. |
 | M3 heat-set inserts and M3 screws, including M3 × 12 for the PSU | 1 set | Enclosure. Counts to follow when the box design settles. |
 | Resistors for an input divider | optional | Only if a source puts out 2 V RMS at full level |
 
@@ -88,4 +89,4 @@ Either board needs: slave mode, standard I2S format, and DSPi's 256× master clo
 1. Peerless cutout: the basket reads about Ø75.4 mm on the drawing, and Ø96.5 mm appears to be the bolt circle. The earlier "Ø86.5 mm cutout" was a misreading. Measure the part.
 2. XT25SC40-04 front diameter (about Ø44 mm) and depth. Measure the part.
 3. Inlet panel must be 1.5 mm thick (the "A" version of the 723W). Find the fuse drawer.
-4. Confirm the PSU received is the IRM-60-24**ST**, and the amp board is rated for a 24 V supply.
+4. Confirm the PSU received is the IRM-60-15**ST**.

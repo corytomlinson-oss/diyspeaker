@@ -4,7 +4,7 @@ Context for Claude working in this folder. Read this before making changes.
 
 ## What this project is
 
-A DIY two-way active studio monitor built by Cory as a learning project, inspired by the Genelec 4020C and kept as cheap as practical. Each speaker has its own PCM1808 ADC, Pico 2 running DSPi, PCM5102 DAC, TPA3116D2 class D amp, and Mean Well IRM-60-24ST PSU (Class II, screw terminals). The enclosure is 3D-printed on a Bambu Lab X1C. The full design rationale is in README.md.
+A DIY two-way active studio monitor built by Cory as a learning project, inspired by the Genelec 4020C and kept as cheap as practical. Each speaker has its own PCM1808 ADC, Pico 2 running DSPi, PCM5102 DAC, TPA3116D2 class D amp, and Mean Well IRM-60-15ST PSU (Class II, screw terminals). The enclosure is 3D-printed on a Bambu Lab X1C. The full design rationale is in README.md.
 
 ## Hard constraints (do not change without asking)
 
@@ -34,7 +34,7 @@ A DIY two-way active studio monitor built by Cory as a learning project, inspire
 - Stage: all parts in hand (2026-12-23). Next is `bench-bring-up.md`. The ordered open items are in README.md.
 - PCM1808 boards: known flaw, remove the two ceramic input capacitors. Both input resistors are 10 kΩ (`103`); there is no 1 MΩ part.
 - Fallback if the ADC rework fails: one Pico and two DACs run both speakers over USB, needing at most one ADC. See README.md. Not the main plan.
-- Supply stays at 24 V (decided 2026-12-25). The amp board is recommended for 12 to 19 V, but its capacitors are 35 V and the chip is rated to 26 V. Fallback: IRM-60-15ST.
+- Supply is 15 V, IRM-60-15ST (changed 2026-12-25; the 24 V units were returned). Older notes saying 24 V mean this supply's output.
 - Tweeter needs a series protection capacitor, because DSPi's factory state is full range on both outputs.
 - Measurement gear to buy: UMIK-1 mic, 3.5 mm to RCA cable, multimeter, mic stand. USB interface is optional (timing loopback, impedance); use REW's acoustic timing reference instead. REW and WinISD are free.
 

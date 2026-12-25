@@ -74,10 +74,10 @@ In DSPi Console: input source I2S; RX data GPIO 4 (check it, since the README's 
 
 These must be settled first:
 
-0. **Supply voltage.** Measure the supply with nothing attached: 23.4 to 24.6 V. The amp board's maximum is 24 V nominal; its capacitors are 35 V and the chip is rated to 26 V. See "Supply voltage" in `README.md`.
+0. **Supply voltage.** The PSU is the 15 V IRM-60-15ST. Measure it with nothing attached: about 14.6 to 15.4 V.
 1. **Tweeter protection.** DSPi's factory state is flat, full range on both outputs. A lost or wrong preset would send bass and full power to a tweeter with 0.1 mm Xmax. Fit a series film or non-polar capacitor, about 47 µF, 50 V or higher (corner about 0.9 kHz, hand calculation), on each tweeter for good. DSPi EQ absorbs its small effect at the crossover.
 2. **Save the preset first:** I2S input, one input channel routed to both outputs, crossover, levels, limiter. Set it as the startup preset. Power-cycle and confirm it loads **with no computer attached** before a driver is connected.
-3. **Gain.** With the amp at 26 dB, a full-scale DAC signal (about 2.1 V RMS) asks for about 42 V RMS, but a 24 V supply clips near 17 V RMS. Hold the outputs at least 8 dB below full scale, and about 12 dB below to respect the woofer's 30 W (hand calculation).
+3. **Gain.** With the amp at 26 dB, a full-scale DAC signal (about 2.1 V RMS) asks for about 42 V RMS, but a 15 V supply clips near 10.6 V RMS. Hold the outputs at least 12 dB below full scale, or turn the amp's volume control down to match (hand calculation).
 4. **Amp outputs are bridged.** Neither speaker terminal is ground. Never connect a speaker negative to GND or to the other channel.
 5. **5 V feed.** Feed the buck's 5 V into VSYS through a Schottky diode (such as 1N5817), so USB and the internal supply can both be connected safely. Set the final board's 5 V wiring for the ADC at the same time, because VBUS is only live when USB is plugged in.
 6. **Mains wiring** gets its own written procedure and check before first power.

@@ -25,7 +25,7 @@ A learning project: a pair of small DIY two-way active studio monitors, inspired
 2. Pico 2 running DSPi: matrix mixing, PEQ, crossover, delay, output gain.
 3. Stereo I2S DAC (PCM5102 class), one channel per driver.
 4. TPA3116D2 class D amplifier (2 × 50 W board), one channel per driver, 26 dB gain.
-5. Mean Well IRM-60-24ST screw-terminal Class II power supply (24 V, 2.5 A, 60 W, single output).
+5. Mean Well IRM-60-15ST screw-terminal Class II power supply (15 V, 4 A, 60 W, single output).
 
 The PSU is Class II (no FG pin), so it needs no earth bond to the enclosure. The panel inlet's earth terminal is not used by the PSU. Signal ground stays separate. The PSU was switched from the EPS-65-24-C (Class I, JST connectors, 2.71 A) to the IRM-60-24ST: it has screw terminals, lower ripple (150 mVp-p vs 240 mVp-p), and is easier to source outside Digi-Key. Its 2.5 A output is slightly below the EPS-65's 2.71 A, which is still enough for this design.
 
@@ -104,13 +104,15 @@ All main parts are in hand. Both Pico 2 boards run DSPi v1.1.6, with output slot
 - Enclosure and waveguide are not designed. WinISD has not been run. No acoustic measurements yet.
 - **Corrected 2026-12-25:** the "−3 dB about 101 Hz" given here before was the box resonance (fc), not the −3 dB point. Hand calculation: at 1.5 L, Qtc 0.49, fc 101 Hz, −3 dB about 163 Hz. At the current 2.8 L, Qtc 0.43, fc 89 Hz, −3 dB about 171 Hz. Box volume barely moves it, so deeper bass needs DSPi EQ (at the cost of headroom) or a subwoofer.
 
-## Supply voltage: staying at 24 V (decided 2026-12-25)
+## Supply voltage: 15 V (changed 2026-12-25)
 
-The amp board's guide gives 5 to 24 V working and 12 to 19 V recommended. The IRM-60-24ST puts out 24 V ±2.5%, up to 24.6 V. That's acceptable: the TPA3116D2 chip is rated to 26 V, and the board's large capacitors are marked 1000 µF 35 V (checked from a photo).
+The PSU is now the **Mean Well IRM-60-15ST** (15 V, 4 A), one per speaker. The two 24 V units were returned. Same case, mounting and wiring as the 24 V version, so the box doesn't change.
 
-- **Before connecting the amp,** measure the supply's output with nothing attached. It should read 23.4 to 24.6 V. Don't connect the amp if it's higher.
-- Limit the woofer output in DSPi to respect its 30 W rating (`bench-bring-up.md`, stage C).
-- **If the amp runs hot or misbehaves at 24 V,** the fallback is the IRM-60-15ST: 15 V, 4 A, same case and wiring, and the buck converter accepts it. It gives about 25 W into 4 Ω before clipping, roughly 1 dB below the woofer's 30 W limit (hand calculation).
+- **Why:** it puts the amp in its recommended 12 to 19 V range, cuts the worst-case heat, and limits the woofer to about 25 W into 4 Ω in hardware, below its 30 W rating. It costs about 1 dB of maximum output (hand calculation).
+- The TSR 3-2450N converter accepts 15 V.
+- Order the **ST** version only. The plain IRM-60-15 has bare pins for a circuit board.
+- **Before connecting the amp,** measure the output with nothing attached. It should read about 14.6 to 15.4 V.
+- Older notes that say 24 V or "+24 V wire" mean this supply's output.
 
 ## Enclosure direction: ported front box, vented rear (decided 2026-12-25)
 
@@ -145,10 +147,10 @@ Found by review and hand estimates. Nothing has been built or tested, and the ch
 
 From the model, datasheets and hand estimates. Nothing has been built or tested, and the check can miss things. It found no hazard that a good shop-bought speaker wouldn't have, **provided every instruction here is followed.** These points remain, and none has been changed in the model yet:
 
-1. **The 70 °C thermal switch is essential, not optional.** With the vents blocked, the air inside is estimated to reach about 80 °C, where PETG softens. It still has to be chosen and bought.
+1. **The 70 °C thermal switch is essential, not optional.** With the vents blocked, the air inside is estimated to reach about 80 °C, where PETG softens. **Chosen: Cantherm CS707025Y** (normally closed, 70 °C ±5 °C, 10 A at 24 V DC).
 2. **The PSU can be mounted upside down,** which would leave its mains terminals outside the cover. Mark "AC END DOWN" on the inner wall.
 3. **A gap of about 1.2 mm (up to about 3 mm with tolerances)** between the mains cover and the PSU case could let in a loose wire end. Add an overlapping lip, and tie the 24 V wires away.
-4. **Only DSPi limits woofer power.** The PSU can deliver about 60 W into a 30 W woofer. The IRM-60-15ST (15 V) would limit it to about 25 W in hardware, and puts the amp in its recommended range. If staying at 24 V, confirm the limiter loads after a power cycle before connecting drivers.
+4. **Woofer power.** Resolved 2026-12-25 by switching to the 15 V supply, which limits it to about 25 W in hardware. Keep a DSPi limit as well.
 5. **The inlet has three pins but no earth connection.** Label the back "double insulated, not earthed", and never attach metal parts to the mains side.
 
 Before first power: fit the thermal switch, find the inlet's fuse drawer, write and follow the mains procedure, and have someone qualified check the wiring.
