@@ -1,6 +1,6 @@
 # Fit-test prints
 
-Small pieces cut from the real box parts, to check fit before printing a whole box. None has been printed yet. `all-fit-tests.3mf` holds all eight on one plate with wall and infill settings. The STL files are the same pieces one by one, without settings. No supports needed. Ordinary PETG is fine here; the real box needs V-0 PETG.
+Small pieces cut from the real box parts, to check fit before printing a whole box. None has been printed yet. `all-fit-tests.3mf` holds all eight on one plate with wall and infill settings, but Bambu Studio reported "invalid config, load geometry data only" (2026-12-25), so set them by hand: 0.2 mm layers, 5 walls, 40% infill, supports off for the whole plate is fine for fit tests. The STL files are the same pieces one by one, without settings. No supports needed. Ordinary PETG is fine here; the real box needs V-0 PETG.
 
 | File | Walls / infill | Check |
 |---|---|---|
