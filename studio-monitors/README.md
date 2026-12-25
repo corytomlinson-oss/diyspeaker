@@ -95,9 +95,9 @@ Use this only if the PCM1808 capacitor removal fails, or for a quick proof of co
 
 Not tested yet.
 
-## Status (2026-12-23)
+## Status (2026-12-25)
 
-All parts are in hand. Nothing is built yet. **Next step: `bench-bring-up.md`, stage 0.**
+All main parts are in hand. Both Pico 2 boards run DSPi v1.1.6, with output slot 0 set to I2S and saved to a preset (board 1's ID is 7CF5702A). Jumper wires, soldering supplies, and small parts are on order. **Next step: wire the first DAC (`bench-bring-up.md`, stage A, step 3).** Stage 0 can be done any time before stage B.
 
 - **PCM1808 boards need rework.** DSPi's wiring diagram shows this same purple module and calls out a known flaw: the two ceramic input capacitors cut everything above about 200 Hz and should be removed.
 - DSPi supports this board directly, so no separate receiver program is needed.

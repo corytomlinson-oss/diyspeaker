@@ -18,7 +18,9 @@ The purple module has a known design flaw, documented by the DSPi project: the t
 
 ## Stage A: Pico 2 and DAC, playing from USB
 
-1. Download the latest stable `DSPi-RP2350-<version>.uf2` from the DSPi releases page (v1.1.6 at the time of writing; the 1.1.7 tags are betas). Get the DSPi Console app too.
+> **2026-12-25:** steps 1, 2, and 4 are done on both boards. Start at step 3. Use DSPi Console v1.1.6 to match the firmware. Console 1.1.7 and later will be needed only if the firmware is updated, and the Console must be updated first.
+
+1. Download the latest stable `DSPi-RP2350-<version>.uf2` from the DSPi releases page (v1.1.6 at the time of writing; the 1.1.7 tags are betas). Get the matching [DSPi Console for Windows](https://github.com/WeebLabs/DSPi-Console-Windows/releases/tag/v1.1.6) too. It needs the .NET 10 Desktop Runtime.
 2. Hold BOOTSEL while plugging in the Pico 2. Drag the UF2 onto the `RP2350` drive. It restarts as a "Weeb Labs DSPi" audio device.
 3. Unplug USB and wire the DAC:
 
