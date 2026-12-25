@@ -11,7 +11,7 @@ A DIY two-way active studio monitor built by Cory as a learning project, inspire
 - Enclosure must print on the X1C as one piece: longest side at or below about 230 mm (build volume 256 × 256 × 256 mm).
 - Everything inside the box, including the PSU. Users connect only power and one RCA cable.
 - Analog input, so the speakers work with a record player.
-- Sealed enclosure. Port and passive radiator options were ruled out.
+- Ported front box with a vented rear electronics space (Cory's decision, 2026-12-25; replaces sealed). See README.md.
 - Learning project and cheap: prefer low-cost parts and simple builds, and say so when a choice costs more.
 
 ## Working conventions
@@ -29,7 +29,7 @@ A DIY two-way active studio monitor built by Cory as a learning project, inspire
 - Woofer: Peerless SLS-85S25CP04-04 (3.5" paper cone), $21.00. Datasheet on file. Frame Ø105 mm trimmed to 91 mm; bolt circle appears to be Ø96.5 mm.
 - Tweeter: Peerless by Tymphany XT25SC40-04 (1" ring radiator, faceplate-free), $18.00. Replaced the ND25FN-4 (out of stock long-term). Its "central waveguide" is the phase plug only; the baffle waveguide is still ours to design (the learning goal). Xmax 0.1 mm, so keep the crossover near 3 kHz. Spec sheet on file.
 - Crossover: LR4 at about 2.5 to 3 kHz, starting at 3 kHz, in DSPi.
-- Enclosure: sealed, 3D-printed, size open. The 165 × 114 × 127 mm reference is too small for the woofer plus a useful waveguide; the first 3D layout is 130 × 150 × 220 mm outside, about 2.8 L net. See README.md, including the safety findings.
+- Enclosure: ported, 3D-printed, size open. The 165 × 114 × 127 mm reference is too small for the woofer plus a useful waveguide; the first 3D layout is 130 × 150 × 220 mm outside, about 2.8 L net. See README.md, including the safety findings.
 - Estimated cost: about $111 to $126 per speaker (parts about $91, plus filament and misc.).
 - Stage: all parts in hand (2026-12-23). Next is `bench-bring-up.md`. The ordered open items are in README.md.
 - PCM1808 boards: known flaw, remove the two ceramic input capacitors. Both input resistors are 10 kΩ (`103`); there is no 1 MΩ part.

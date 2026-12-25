@@ -112,6 +112,25 @@ The amp board's guide gives 5 to 24 V working and 12 to 19 V recommended. The IR
 - Limit the woofer output in DSPi to respect its 30 W rating (`bench-bring-up.md`, stage C).
 - **If the amp runs hot or misbehaves at 24 V,** the fallback is the IRM-60-15ST: 15 V, 4 A, same case and wiring, and the buck converter accepts it. It gives about 25 W into 4 Ω before clipping, roughly 1 dB below the woofer's 30 W limit (hand calculation).
 
+## Enclosure direction: ported front box, vented rear (decided 2026-12-25)
+
+Replaces the earlier sealed-only decision, which was made with a different woofer.
+
+- **Front:** an airtight box for the woofer and waveguide, closed by an inner wall, with a folded slot port opening below the woofer.
+- **Rear:** the electronics mount to the inner wall, behind a vented back cover. The mains cover stays.
+- **Port target:** about 1.8 L net, tuned to 65 to 70 Hz, port area about that of a 25 mm circle, about 15 to 17 cm long.
+
+| Simulated, about 1.8 L, before EQ | Sealed | Ported |
+|---|---|---|
+| −3 dB | about 160 Hz | about 62 Hz |
+| Output limit at 80 Hz (Xmax or 30 W) | about 87 dB | about 96 to 99 dB |
+
+- DSPi needs a high-pass at about 50 Hz, because the cone unloads below the tuning.
+- Port air noise is possible on loud, deep bass (estimated peak air speed about 40 to 55 m/s at the limit).
+- Plugging the slot with foam makes it sealed again, for comparison.
+
+Simple lumped simulation from the datasheet values, not WinISD and not measured.
+
 ## Safety check of the box, first version (2026-12-25)
 
 Found by review and hand estimates. Nothing has been built or tested, and the check can miss things. None of these changes has been made yet.
