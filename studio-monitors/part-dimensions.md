@@ -49,7 +49,7 @@ From the quick reference guide (2025-03-04). Cory confirmed it matches the board
 | Mounting hole spacing | 76.2 × 43.9 (3" × 1.73") |
 | Mounting holes | Ø2.8 (0.11"). The guide's hole size suits M2.5; try M3 before relying on it. |
 | Volume knob past the board edge | about 19 (scaled). Less with the knob pulled off. |
-| Height, tallest part | **not given, still to measure** |
+| Height at the tallest part (the large capacitors) | 22.5 (measured by Cory, 2026-12-25). Allow about 30 with standoffs and air space. |
 
 Screw terminals, in order from the 3.5 mm jack side: right −, right +, supply +, supply −, left −, left +. Line input: 3.5 mm jack or 3-pin JST XH (L+, G, R+). The volume control is also the on/off switch, so it must be left on, at a fixed setting, inside the box.
 
@@ -67,5 +67,4 @@ From the datasheet, ±1 mm. Every IRM-60 ST voltage uses this same case. Still t
 
 ## Still needed
 
-- Amp board: height of the tallest part
 - Inlet (723W): confirm 46.5 × 27.5 cutout, 50 overall height, 18.8 behind the panel plus room for wire terminals
