@@ -65,6 +65,26 @@ From the datasheet, ±1 mm. Every IRM-60 ST voltage uses this same case. Still t
 | Mounting tab height | 6.7 |
 | Terminals | AC/L and AC/N at one end; −V, −V, +V, +V at the other |
 
-## Still needed
+## Power inlet: Qualtek 723W-BEL3BR51A
 
-- Inlet (723W): confirm 46.5 × 27.5 cutout, 50 overall height, 18.8 behind the panel plus room for wire terminals
+From the 723W-BEL drawing (2024-02-28). Cory has the part; a quick fit test is still to do.
+
+| Dimension | mm |
+|---|---|
+| Front lip | 50 × 30.5, 3 thick |
+| Panel cutout | 46.5 × 27.5 (+0.2 / 0), corner radius 3.5 |
+| **Panel thickness** | **1.5 (+0.3 / 0)**. The "A" suffix is the 1.5 mm version; other suffixes are 1.0, 1.2 and 2.0. |
+| Body depth, front of lip to back of body | 18.8, so about 15.8 behind the panel's front face |
+| Metal tabs, front of lip to tab ends | about 29 (scaled), so about 26 behind the panel's front face |
+| Space to reserve behind the panel | about 45, for push-on connectors and wire bends (estimate) |
+| Tabs | 4.8 wide |
+
+Held by snap-in clips on the sides, no screws. Make the back wall 1.5 mm thick around the cutout, and leave clearance behind it for the clips to open.
+
+**Fuse holder:** a small drawer that slides into the middle slot and holds one 5 × 20 mm fuse. It was missing from the slot in a photo on 2026-12-25; find it before use.
+
+**Wiring note:** the drawing shows separate tabs for the inlet (L, N, E, fuse) and the switch (1A, 2A, 3B, 4B). They appear not to be joined inside, so short jumper wires are needed between them. Confirm with the meter, unplugged, when the mains procedure is written.
+
+## Fit test
+
+Print a 1.5 mm thick test plate with the inlet cutout before printing a whole box.

@@ -85,5 +85,5 @@ Either board needs: slave mode, standard I2S format, and DSPi's 256× master clo
 
 1. Peerless cutout: the basket reads about Ø75.4 mm on the drawing, and Ø96.5 mm appears to be the bolt circle. The earlier "Ø86.5 mm cutout" was a misreading. Measure the part.
 2. XT25SC40-04 front diameter (about Ø44 mm) and depth. Measure the part.
-3. Inlet panel, 1 to 2 mm thick, for the 723W.
+3. Inlet panel must be 1.5 mm thick (the "A" version of the 723W). Find the fuse drawer.
 4. Confirm the PSU received is the IRM-60-24**ST**, and the amp board is rated for a 24 V supply.
