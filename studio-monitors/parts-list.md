@@ -69,7 +69,7 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 | Solderable breadboards | 2 large, 2 mini | Large: Pico and signal wiring. Mini: 24 V to 5 V converter, diode, terminals. **Bought:** pack of 5 large and 2 mini. |
 | Screw terminals (2-pin, 5.08 mm) and female headers (2.54 mm) | 1 set | For the permanent boards. Still to buy. |
 | Cantherm CS707025Y thermal switch (normally closed, 70 °C, 10 A at 24 V DC) | 2 | [Digi-Key 317-1523-ND](https://www.digikey.com/en/products/detail/cantherm/CS707025Y/2195537), $5.38 each, being ordered. In the PSU's + output wire, above the amp heatsink. Not the CS707015Y, which is normally open. |
-| Insulated female push-on connectors, 18 AWG: 0.250" for the thermal switch, 0.187" for the inlet | 1 pack each | The two sizes aren't interchangeable. |
+| Insulated female push-on connectors, 18 AWG | 10 of 0.250", 25 of 0.187" | 0.250" for the thermal switch: TE 2-520184-2, Digi-Key A27817-ND. 0.187" for the inlet: TE 2-520194-2, A27806-ND, for 0.8 mm thick tabs. Measure the inlet tab first: if it is 0.5 mm, use Molex 0190020007 (WM18746CT-ND). The woofer's tabs are 0.5 mm, so the 0.8 mm type is too loose there. |
 | M3 heat-set inserts and M3 screws, including M3 × 12 for the PSU | 1 set | Enclosure. Counts to follow when the box design settles. |
 | Resistors for an input divider | optional | Only if a source puts out 2 V RMS at full level |
 
