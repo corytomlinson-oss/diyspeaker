@@ -2,7 +2,7 @@
 
 Quantities are for the pair (two speakers) unless noted. Prices are from the checks noted below and change often, so confirm before ordering. "Verify" means the item hasn't been fully checked yet.
 
-Main parts were received by 2026-12-23. The 24 V supplies were then returned. As of 2026-12-26 these are ordered: 15 V supplies, thermal switches, RCA jacks, all screws and inserts, filament and glue. Push-on connectors are to come from a hardware store. **Still to buy: screw terminals, signal wire.** Header strips are in hand. Cory thinks he already has the mains wire, terminals, heat shrink, cords and tools; check before stage C. Status notes below date from ordering.
+Main parts were received by 2026-12-23. The 24 V supplies were then returned. As of 2026-12-26 these are ordered: 15 V supplies, thermal switches, RCA jacks, all screws and inserts, filament and glue. Push-on connectors are to come from a hardware store. Screw terminals are ordered and header strips are in hand. **Still to get: signal wire** (an old audio cable will do). Cory thinks he already has the mains wire, terminals, heat shrink, cords and tools; check before stage C. Status notes below date from ordering.
 
 Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 
@@ -70,7 +70,7 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 | 47 µF film or non-polar capacitor, 50 V or higher | 2 | Series protection for each tweeter. **Bought:** 47 µF 100 V bipolar, pack of 2. Don't use ordinary polarized electrolytics. |
 | Schottky diode, 1N5817 or similar | 2, plus spares | Lets the internal 5 V and USB both power the Pico safely. **Bought:** 1N5817. Use only on the 5 V line (20 V rating). |
 | Solderable breadboards | 2 large, 2 mini | Large: Pico and signal wiring. Mini: 15 V to 5 V converter, diode, terminals. **Bought:** EPLZON pack of 5 large and 2 mini, due about 2026-12-30. |
-| Screw terminals, 2-pin, 5.08 mm | about 10 | Two on each converter board, one on each Pico board, plus spares. Still to buy. |
+| Screw terminals, 2-pin | 6, plus spares | Two on each converter board, one on each Pico board. Ordered: pack of 20, 5.0 mm spacing, 10 A. Low voltage only, not mains. |
 | Female header strips, 2.54 mm, single row, 20-pin | 4, plus spares | Sockets for the two Picos. A 1x40 strip can be cut, losing one position. Strips in hand; check they include 20-pin female ones. |
 | Male header strips, 2.54 mm, 1x40 | 2 or 3 | Pins on the Pico boards for the jumper wires to the ADC and DAC. In hand. |
 | Cantherm CS707025Y thermal switch (normally closed, 70 °C, 10 A at 24 V DC) | 2 | [Digi-Key 317-1523-ND](https://www.digikey.com/en/products/detail/cantherm/CS707025Y/2195537), $5.38 each, ordered. In the PSU's + output wire, above the amp heatsink. Not the CS707015Y, which is normally open. |
