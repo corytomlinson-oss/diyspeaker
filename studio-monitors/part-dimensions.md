@@ -101,7 +101,7 @@ From [Adafruit's board file](https://github.com/adafruit/Adafruit-PCM510x-I2S-DA
 |---|---|
 | Bare board | 30.48 × 20.32 |
 | Overall, with the jack sticking out | 32.5 × 20.3 × 6.2 |
-| Mounting hole spacing | 25.4 × 15.24 (Cory measured 24.6 × 14.9) |
+| Mounting hole spacing | 25.4 × 15.24 (Cory confirmed the 25.4 with calipers) |
 | Mounting holes | 4, each 2.54 from the edges; drilled 2.5, measured 2.4 |
 
 M2 screws fit these holes. M2.5 and M3 don't.
