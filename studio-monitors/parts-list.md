@@ -70,8 +70,26 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 | Screw terminals (2-pin, 5.08 mm) and female headers (2.54 mm) | 1 set | For the permanent boards. Still to buy. |
 | Cantherm CS707025Y thermal switch (normally closed, 70 °C, 10 A at 24 V DC) | 2 | [Digi-Key 317-1523-ND](https://www.digikey.com/en/products/detail/cantherm/CS707025Y/2195537), $5.38 each, being ordered. In the PSU's + output wire, above the amp heatsink. Not the CS707015Y, which is normally open. |
 | Insulated female push-on connectors, 18 AWG | 10 of 0.250", 25 of 0.187" | 0.250" for the thermal switch: TE 2-520184-2, Digi-Key A27817-ND. 0.187" for the inlet: TE 2-520194-2, A27806-ND, for 0.8 mm thick tabs (inlet tabs measured 0.83 mm, so these fit). The woofer's tabs are 0.5 mm, so the 0.8 mm type is too loose there. |
-| M3 heat-set inserts and M3 screws, including M3 × 12 for the PSU, M3 × 10 for the tweeter clamp ring, and two M3 × 8 per speaker for the heat switch. Also four M2 × 6 screws per speaker for the DAC board, driven straight into the plastic | 1 set | Enclosure. Counts to follow when the box design settles. |
+| Heat-set inserts and screws | see "Fasteners" below | Enclosure |
 | Resistors for an input divider | optional | Only if a source puts out 2 V RMS at full level |
+
+## Fasteners
+
+Counted from the 3D model, 2026-12-26. The solder boards' screws are not included yet: their holes will be measured when they arrive. Add spares.
+
+| Item | Per speaker | Pair | Where |
+|---|---|---|---|
+| M3 heat-set insert, 5.7 long, about 4.6 outside (for a 4.0 mm hole) | 30 | 60 | Inner wall 10, clamp ring 4, mains cover 4, supply 4, back cover 4, tray 4 |
+| M4 heat-set insert, about 8 long, about 6.1 to 6.3 outside (for a 5.6 mm hole) | 6 | 12 | Woofer |
+| M3 × 12 | 14 | 28 | Inner wall 10, supply 4. Never longer in the supply. |
+| M3 × 10 | 12 | 24 | Clamp ring 4, mains cover 4, back cover 4 |
+| M3 × 8 | 6 | 12 | Tray 4, heat switch 2 (straight into plastic) |
+| M3 × 6 | 4 | 8 | ADC board, straight into plastic |
+| M4 × 12 | 6 | 12 | Woofer |
+| M2.5 × 8 | 4 | 8 | Amp board, straight into plastic |
+| M2 × 6 | 4 | 8 | DAC board, straight into plastic |
+
+All pan head or button head, not countersunk.
 
 ## Fallback ADC boards (only if the PCM1808 capacitor removal fails)
 
