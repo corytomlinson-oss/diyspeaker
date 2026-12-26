@@ -10,7 +10,7 @@ Small pieces cut from the real box parts, to check fit before printing a whole b
 | Tweeter seat and clamp ring | Pass. The ring goes with its beveled outer edge facing away from the tweeter, leaving an even gap of about 0.5 mm. Not yet tested with inserts and screws. |
 | Woofer recess | Pass. |
 | Inlet panel | Pass, lying flat. Fuse drawer and fuses found. |
-| ADC standoffs | Not checked yet. |
+| ADC standoffs | Pass. All four holes line up at 30 × 23 mm spacing. |
 | Heat switch posts, RCA jack hole | Waiting for the parts. |
 
 ## How to lay the pieces

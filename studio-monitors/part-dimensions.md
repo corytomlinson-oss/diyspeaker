@@ -90,7 +90,7 @@ Held by snap-in clips on the sides, no screws. Make the back wall 1.5 mm thick a
 | Dimension | mm |
 |---|---|
 | Board | 34 × 27 (seller's drawing, from Cory 2026-12-25) |
-| Mounting hole spacing | about 30 × 23 (scaled from the seller's picture; check with calipers) |
+| Mounting hole spacing | 30 × 23 (confirmed by fit test, 2026-12-26) |
 | Mounting holes | about Ø3.5 (scaled) |
 
 ## RCA jack: Switchcraft 3501FPX
