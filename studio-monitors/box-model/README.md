@@ -4,7 +4,7 @@
 
 **Draft: don't print the real box from this yet.** Nothing in it has been built or tested. The fit tests in `../fit-tests/` may change hole sizes or the port, and the tray's holes for the solder boards are guesses.
 
-- **Printed parts:** front box, inner wall, vented back cover, mains cover, signal tray, tweeter clamp ring. All in V-0 PETG, never PLA.
+- **Printed parts:** front box, inner wall, vented back cover, mains cover, signal tray, tweeter clamp ring. Bambu PC FR (UL 94 V-0) for the inner wall, both covers and the tray; ordinary PETG for the front box and clamp ring. Never PLA.
 - **Bought parts:** the woofer, tweeter, amp, supply, boards, inlet, RCA jack, heat switch and screws are rough stand-ins for checking space. Don't print them.
 - STEP files carry no print settings.
 - Have someone qualified check the design, especially the mains side, before it is used.

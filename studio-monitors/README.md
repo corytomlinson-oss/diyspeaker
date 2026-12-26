@@ -135,7 +135,7 @@ Simple lumped simulation from the datasheet values, not WinISD and not measured.
 
 ## Safety check of the box, first version (2026-12-25)
 
-Found by review and hand estimates. Nothing has been built or tested, and the check can miss things. Items 1 to 3 went into the second version of the model the same day (M3 screws in metal inserts; a holder for a 70 °C thermal switch, which still has to be bought; V0 PETG for every printed part). With the vented rear, the estimated air rise is about 12, 24 and 33 °C at 8, 20 and 30 W.
+Found by review and hand estimates. Nothing has been built or tested, and the check can miss things. Items 1 to 3 went into the second version of the model the same day (M3 screws in metal inserts; a holder for a 70 °C thermal switch, which still has to be bought; V0 PETG for every printed part, since changed: see "Print materials"). With the vented rear, the estimated air rise is about 12, 24 and 33 °C at 8, 20 and 30 W.
 
 1. **Mains cover screws don't grip.** The holes are 2.6 mm for 2.5 mm screws. Change to bosses with M3 inserts, or thread-forming holes.
 2. **Heat in the sealed plastic box is limited only by software.** Estimated air rise: about 15 °C at 8 W of heat inside, 35 to 40 °C at 20 W, 55 to 60 °C at 30 W. PETG softens at roughly 70 to 80 °C. Add a 70 °C normally closed thermal cutoff (24 V DC, 5 A or more) in the +24 V wire near the amp heatsink, and run a supervised soak test with a temperature probe. The 15 V supply would also cut the heat.
@@ -155,6 +155,17 @@ From the model, datasheets and hand estimates. Nothing has been built or tested,
 
 Before first power: fit the thermal switch, fit the inlet's fuse drawer with its 2 A slow-blow fuse, write and follow the mains procedure, and have someone qualified check the wiring.
 
+## Print materials (decided 2026-12-26)
+
+- **Mains cover, inner wall, vented back cover, tray:** Bambu PC FR, tested to UL 94 V-0.
+- **Front box, tweeter clamp ring:** ordinary PETG.
+
+**Why V-0 at all:** it is about fire, not everyday heat. A loose mains connection or a failed part can get far hotter than the air inside, and V-0 plastic is meant to put itself out. PC FR also softens at a higher temperature than PETG (about 114 °C, against roughly 70 to 80 °C).
+
+**Why not the front box:** the earlier advice to use V-0 everywhere dates from the first layout, where the electronics shared the box with the drivers. Now they are all behind the inner wall, which is meant to be the barrier. The front box itself can burn, so point this out to whoever checks the wiring.
+
+Repeat the inlet, heat switch, RCA and ADC fit tests in PC FR before printing the big parts, because the fit may differ from PETG.
+
 ## Open items, in order
 
 1. Bench bring-up of one speaker's electronics (`bench-bring-up.md`, stages 0, A, B), then the second set.
@@ -163,7 +174,7 @@ Before first power: fit the thermal switch, fit the inlet's fuse drawer with its
 4. Box layout, third version (2026-12-25): ported, 130 wide × 170 deep × 230 tall outside, about 1.89 L net for the woofer, inner wall carrying the electronics, vented back cover. 3D model: [Studio monitor box](https://claude.ai/artifact/WaCVZmMSg1CFnqCbrsm8kR) (private to Cory), with a draft STEP copy in `box-model/`. The waveguide in it is a first shape, not tuned. **Don't print the whole box yet.** **Update, same day:** the heat switch now mounts by its ring on two posts above the amp (two M3 × 8 screws), and the back cover fits the Switchcraft 3501FPX. Eight fit-test prints are in `fit-tests/`, with results.
 5. WinISD run at the new volume.
 6. Waveguide design: throat matched to the ring diaphragm and clear of the phase plug, about 110 mm mouth, and a mounting method. The generator in `floorstanding-tower/cad/waveguide_gen.py` is a starting point.
-7. Enclosure CAD: airtight front box (gasket on the inner wall, sealed speaker-wire hole), vented rear cover, 1.5 mm panel for the inlet, enclosed mains wiring. Use flame-retardant (V0) PETG; PLA softens at about 60 °C.
+7. Enclosure CAD: airtight front box (gasket on the inner wall, sealed speaker-wire hole), vented rear cover, 1.5 mm panel for the inlet, enclosed mains wiring. Flame-retardant PC for the parts around the electronics, ordinary PETG for the front box (see "Print materials"). PLA softens at about 60 °C, so never use it.
 8. Amp stage, tweeter protection, gain setting and mains wiring (`bench-bring-up.md`, stage C).
 9. Measurements: driver responses in the box, crossover, delay, level match.
 

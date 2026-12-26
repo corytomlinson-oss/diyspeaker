@@ -46,7 +46,11 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 - Polyfill or fiberfill (damping): only if secured behind the woofer, away from the amp, supply and mains cover
 - M3 standoffs and screws, local hardware store (check the IRM-60 mounting holes and fit inside the box)
 - Insulating sheet (Mylar or similar) under the PSU, only if the mounting surface is conductive
-- 3D printing filament: flame-retardant (V0) PETG for every printed part. Not PLA. Price not checked. About 1.05 kg per speaker, 2.1 kg for the pair (estimate from the 3D model, 2026-12-26, before waste). Buy three 1 kg rolls.
+- 3D printing filament, decided 2026-12-26 (weights are estimates from the 3D model, before waste):
+  - **[Bambu PC FR](https://us.store.bambulab.com/products/pc-fr), one 1 kg roll, about $55:** mains cover, inner wall, vented back cover and tray. About 450 g per speaker, 900 g for the pair, so there is little spare: if a big part fails, buy a second roll or print the trays in PETG. Tested to UL 94 V-0. Dry it at 80 °C for 8 h, and use liquid glue on the plate.
+  - **Ordinary PETG, two 1 kg rolls:** front box and tweeter clamp ring. About 550 g per speaker, 1.1 kg for the pair.
+  - Never PLA. The mains cover must always be V-0.
+  - One-material alternative: Prusament PETG V0, three rolls.
 - Cable gland or strain relief for the mains cable, optional
 
 ## Measurement gear (one-time)
