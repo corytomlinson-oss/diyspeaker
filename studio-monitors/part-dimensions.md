@@ -93,6 +93,19 @@ Held by snap-in clips on the sides, no screws. Make the back wall 1.5 mm thick a
 | Mounting hole spacing | 30 × 23 (confirmed by fit test, 2026-12-26) |
 | Mounting holes | about Ø3.5 (scaled) |
 
+## DAC: Adafruit 6250 (PCM5102)
+
+From [Adafruit's board file](https://github.com/adafruit/Adafruit-PCM510x-I2S-DAC-PCB), checked against Cory's measurements on 2026-12-26.
+
+| Dimension | mm |
+|---|---|
+| Bare board | 30.48 × 20.32 |
+| Overall, with the jack sticking out | 32.5 × 20.3 × 6.2 |
+| Mounting hole spacing | 25.4 × 15.24 (Cory measured 24.6 × 14.9) |
+| Mounting holes | 4, each 2.54 from the edges; drilled 2.5, measured 2.4 |
+
+M2 screws fit these holes. M2.5 and M3 don't.
+
 ## RCA jack: Switchcraft 3501FPX
 
 | Dimension | mm |

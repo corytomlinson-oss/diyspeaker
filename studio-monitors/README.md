@@ -159,7 +159,7 @@ Before first power: fit the thermal switch, fit the inlet's fuse drawer with its
 
 1. Bench bring-up of one speaker's electronics (`bench-bring-up.md`, stages 0, A, B), then the second set.
 2. Buy the missing small parts (see `parts-list.md`, "Missing parts").
-3. Part dimensions are collected in `part-dimensions.md`. Fit tests for the port, tweeter, woofer, inlet and ADC passed 2026-12-26. Still to do: check the heat switch and RCA pieces in `fit-tests/`, and measure the DAC's mounting-hole spacing.
+3. Part dimensions are collected in `part-dimensions.md`. Fit tests for the port, tweeter, woofer, inlet and ADC passed 2026-12-26. Still to do: check the heat switch and RCA pieces in `fit-tests/`, and measure the solder boards' mounting holes. The tray's ADC and DAC posts now match the real boards.
 4. Box layout, third version (2026-12-25): ported, 130 wide × 170 deep × 230 tall outside, about 1.89 L net for the woofer, inner wall carrying the electronics, vented back cover. 3D model: [Studio monitor box](https://claude.ai/artifact/WaCVZmMSg1CFnqCbrsm8kR) (private to Cory), with a draft STEP copy in `box-model/`. The waveguide in it is a first shape, not tuned. **Don't print the whole box yet.** **Update, same day:** the heat switch now mounts by its ring on two posts above the amp (two M3 × 8 screws), and the back cover fits the Switchcraft 3501FPX. Eight fit-test prints are in `fit-tests/`, with results.
 5. WinISD run at the new volume.
 6. Waveguide design: throat matched to the ring diaphragm and clear of the phase plug, about 110 mm mouth, and a mounting method. The generator in `floorstanding-tower/cad/waveguide_gen.py` is a starting point.
