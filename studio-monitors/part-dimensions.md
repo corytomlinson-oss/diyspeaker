@@ -139,6 +139,13 @@ Sizes from sellers' listings for the same pack, 2026-12-26. Due about 2026-12-30
 | Mounting hole spacing | **to measure** | **to measure** |
 | Mounting hole size | Ø3.2 or Ø2.2 (listings don't say which board) | same |
 
+## USB cable: Veeloon USB-C female to micro-USB male, 7 inch
+
+| Dimension | mm |
+|---|---|
+| Head (USB-C end), width × thickness × length | **to measure** (drawn as 12.5 × 7.5 × 25) |
+| Plug (micro-USB end), width × thickness × length | **to measure** (drawn as 11.5 × 8 × 25) |
+
 ## Fit tests
 
 Results are in `fit-tests/README.md`.

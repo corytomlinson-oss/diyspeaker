@@ -46,7 +46,7 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 - Polyfill or fiberfill (damping): only if secured behind the woofer, away from the amp, supply and mains cover
 - Insulating sheet (Mylar or similar) under the PSU, only if the mounting surface is conductive
 - 3D printing filament, decided 2026-12-26 (weights are estimates from the 3D model, before waste):
-  - **[Bambu PC FR](https://us.store.bambulab.com/products/pc-fr), two 1 kg rolls, ordered 2026-12-26 at $32.99 each (on sale, usually $54.99):** mains cover, inner wall, vented back cover and tray. About 450 g per speaker, 900 g for the pair, so the second roll is spare for test pieces and failed prints. Tested to UL 94 V-0. Dry it at 80 °C for 8 h, and use liquid glue on the plate.
+  - **[Bambu PC FR](https://us.store.bambulab.com/products/pc-fr), two 1 kg rolls, ordered 2026-12-26 at $32.99 each (on sale, usually $54.99):** mains cover, inner wall, vented back cover and tray. About 505 g per speaker, 1.01 kg for the pair since the back got deeper, so the second roll is needed, with plenty to spare. Tested to UL 94 V-0. Dry it at 80 °C for 8 h, and use liquid glue on the plate.
   - **Ordinary PETG, two 1 kg rolls needed for the pair (ordered 2026-12-26):** front box and tweeter clamp ring. About 550 g per speaker, 1.1 kg for the pair.
   - Never PLA. The mains cover must always be V-0.
   - One-material alternative: Prusament PETG V0, three rolls.
@@ -75,6 +75,7 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 | Male header strips, 2.54 mm, 1x40 | 2 or 3 | Pins on the Pico boards for the jumper wires to the ADC and DAC. In hand. |
 | Cantherm CS707025Y thermal switch (normally closed, 70 °C, 10 A at 24 V DC) | 2 | [Digi-Key 317-1523-ND](https://www.digikey.com/en/products/detail/cantherm/CS707025Y/2195537), $5.38 each, ordered. In the PSU's + output wire, above the amp heatsink. Not the CS707015Y, which is normally open. |
 | Insulated female push-on connectors, 18 AWG | 10 of 0.250", 25 of 0.187" | 0.250" for the thermal switch: TE 2-520184-2, Digi-Key A27817-ND. From a hardware store, look for fully insulated female, 22-18 AWG, rated at least 300 V. 0.187" for the inlet: TE 2-520194-2, A27806-ND, for 0.8 mm thick tabs (inlet tabs measured 0.83 mm, so these fit). The woofer's tabs are 0.5 mm, so the 0.8 mm type is too loose there. |
+| USB-C female to micro-USB male **data** cable, about 7 inches | 2 | Port on the back cover, to the Pico. Chosen: Veeloon 2-pack, about $7.99 on Amazon. Alternative: Adafruit 4056, with screw ears. |
 | Heat-set inserts and screws | see "Fasteners" below | Enclosure. Ordered 2026-12-26. |
 | Resistors for an input divider | optional | Only if a source puts out 2 V RMS at full level |
 
@@ -87,7 +88,7 @@ Counted from the 3D model, 2026-12-26. The solder boards' screws are not include
 | M3 heat-set insert, 5.7 long, about 4.6 outside (for a 4.0 mm hole) | 30 | 60 | Inner wall 10, clamp ring 4, mains cover 4, supply 4, back cover 4, tray 4 |
 | M4 heat-set insert, about 8 long, about 6.1 to 6.3 outside (for a 5.6 mm hole) | 6 | 12 | Woofer |
 | M3 × 12 | 14 | 28 | Inner wall 10, supply 4. Never longer in the supply. |
-| M3 × 10 | 12 | 24 | Clamp ring 4, mains cover 4, back cover 4 |
+| M3 × 10 | 14 | 28 | Clamp ring 4, mains cover 4, back cover 4, USB clamp plate 2 (straight into plastic) |
 | M3 × 8 | 6 | 12 | Tray 4, heat switch 2 (straight into plastic) |
 | M3 × 6 | 4 | 8 | ADC board, straight into plastic |
 | M4 × 12 | 6 | 12 | Woofer |

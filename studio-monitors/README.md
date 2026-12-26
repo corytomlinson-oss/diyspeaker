@@ -13,7 +13,7 @@ A learning project: a pair of small DIY two-way active studio monitors, inspired
 ## Enclosure
 
 - **Print limits:** Keep the longest side at or below about 230 mm, leaving margin for brims and warping. The Micro-C envelope (262 mm long) no longer applies because it won't fit the X1C.
-- **Current size:** 130 wide × 170 deep × 230 mm tall outside (third layout). Earlier reference sizes no longer apply.
+- **Current size:** 130 wide × 185 deep × 230 mm tall outside, about 5.1 × 7.3 × 9.1 inches (fourth layout, 2026-12-26). Allow about 50 mm behind it for plugs and airflow. Earlier sizes no longer apply.
 - **Walls:** Printed plastic, sized in the 3D model. The earlier 1/2-inch (12.7 mm) wall target was for wood and is no longer used.
 - **Type:** Ported front box with a vented electronics space behind it (decided 2026-12-25). See "Enclosure direction" below. It was sealed until then.
 - **Volume:** About 1.89 L net for the woofer, from the 3D model.
@@ -161,10 +161,22 @@ From the model, datasheets and hand estimates. Nothing has been built or tested,
 
 Before first power: fit the thermal switch, fit the inlet's fuse drawer with its 2 A slow-blow fuse, write and follow the mains procedure, and have someone qualified check the wiring.
 
+## USB port on the back (decided 2026-12-26)
+
+A USB-C port near the top of the back cover reaches the Pico, so DSPi settings can be changed with the cover on.
+
+- A 7 inch USB-C female to micro-USB male data cable. Its head slides into a pocket in the back cover, and a small printed plate with two M3 × 10 screws holds it. No glue: super glue can crack polycarbonate.
+- **The back is 15 mm deeper for this** (170 to 185 mm). The third layout left almost no room behind the Pico for a USB plug, or for jumper wires on the ADC and DAC pins.
+- The Pico sits low on its solder board, so the cable has room to bend above it.
+- Use a USB-A to USB-C cable to the computer. Unplug USB for normal listening, because a computer connected by both USB and RCA can cause hum. Connect one speaker at a time.
+- The USB and internal supplies meet through the Schottky diode (see `bench-bring-up.md`, stage C, item 5).
+- A firmware update may still need the Pico's BOOTSEL button, so the cover would come off for that.
+- The pocket's size is a guess until the cable is measured.
+
 ## Print materials (decided 2026-12-26)
 
 - **Mains cover, inner wall, vented back cover, tray:** Bambu PC FR, tested to UL 94 V-0.
-- **Front box, tweeter clamp ring:** ordinary PETG.
+- **Front box, tweeter clamp ring, USB clamp plate:** ordinary PETG.
 
 **Why V-0 at all:** it is about fire, not everyday heat. A loose mains connection or a failed part can get far hotter than the air inside, and V-0 plastic is meant to put itself out. PC FR also softens at a higher temperature than PETG (about 114 °C, against roughly 70 to 80 °C).
 
@@ -176,8 +188,8 @@ Repeat the inlet, heat switch, RCA and ADC fit tests in PC FR before printing th
 
 1. Bench bring-up of one speaker's electronics (`bench-bring-up.md`, stages 0, A, B), then the second set.
 2. Buy the missing small parts (see `parts-list.md`, "Missing parts" and "Fasteners").
-3. Part dimensions are collected in `part-dimensions.md`. Fit tests for the port, tweeter, woofer, inlet and ADC passed 2026-12-26. Still to do: check the heat switch and RCA pieces in `fit-tests/`, and measure the solder boards' mounting holes. The tray's ADC and DAC posts now match the real boards.
-4. Box layout, third version (2026-12-25): ported, 130 wide × 170 deep × 230 tall outside, about 1.89 L net for the woofer, inner wall carrying the electronics, vented back cover. 3D model: [Studio monitor box](https://claude.ai/artifact/WaCVZmMSg1CFnqCbrsm8kR) (private to Cory), with a draft STEP copy in `box-model/`. The waveguide in it is a first shape, not tuned. **Don't print the whole box yet.** The heat switch mounts by its ring on two posts above the amp (two M3 × 8 screws), and the back cover fits the Switchcraft 3501FPX. Eight fit-test prints are in `fit-tests/`, with results.
+3. Part dimensions are collected in `part-dimensions.md`. Fit tests for the port, tweeter, woofer, inlet and ADC passed 2026-12-26. Still to do: check the heat switch and RCA pieces in `fit-tests/`, and measure the solder boards' mounting holes and the USB cable's head. The tray's ADC and DAC posts now match the real boards.
+4. Box layout, fourth version (2026-12-26): ported, 130 wide × 185 deep × 230 tall outside, about 1.89 L net for the woofer, inner wall carrying the electronics, vented back cover. 3D model: [Studio monitor box](https://claude.ai/artifact/WaCVZmMSg1CFnqCbrsm8kR) (private to Cory), with a draft STEP copy in `box-model/`. The waveguide in it is a first shape, not tuned. **Don't print the whole box yet.** The heat switch mounts by its ring on two posts above the amp (two M3 × 8 screws), and the back cover fits the Switchcraft 3501FPX. Eight fit-test prints are in `fit-tests/`, with results.
 5. WinISD run at the new volume.
 6. Waveguide design: throat matched to the ring diaphragm and clear of the phase plug, about 110 mm mouth, and a mounting method. The generator in `floorstanding-tower/cad/waveguide_gen.py` is a starting point.
 7. Enclosure CAD: airtight front box (gasket on the inner wall, sealed speaker-wire hole), vented rear cover, 1.5 mm panel for the inlet, enclosed mains wiring. Flame-retardant PC for the parts around the electronics, ordinary PETG for the front box (see "Print materials"). PLA softens at about 60 °C, so never use it.
