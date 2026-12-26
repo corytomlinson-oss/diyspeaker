@@ -46,7 +46,7 @@ Status key: **Chosen** = decided, **Verify** = needs a check before ordering.
 - Polyfill or fiberfill (damping): only if secured behind the woofer, away from the amp, supply and mains cover
 - M3 standoffs and screws, local hardware store (check the IRM-60 mounting holes and fit inside the box)
 - Insulating sheet (Mylar or similar) under the PSU, only if the mounting surface is conductive
-- 3D printing filament: flame-retardant (V0) PETG for every printed part. Not PLA. Price not checked.
+- 3D printing filament: flame-retardant (V0) PETG for every printed part. Not PLA. Price not checked. About 1.05 kg per speaker, 2.1 kg for the pair (estimate from the 3D model, 2026-12-26, before waste). Buy three 1 kg rolls.
 - Cable gland or strain relief for the mains cable, optional
 
 ## Measurement gear (one-time)
