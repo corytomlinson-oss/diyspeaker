@@ -1,6 +1,17 @@
 # Fit-test prints
 
-Small pieces cut from the real box parts, to check fit before printing a whole box. None has been printed yet. `all-fit-tests.3mf` holds all eight on one plate with wall and infill settings, but Bambu Studio reported "invalid config, load geometry data only" (2026-12-25), so set them by hand: 0.2 mm layers, 5 walls, 40% infill, supports off for the whole plate is fine for fit tests. The STL files are the same pieces one by one, without settings. Ordinary PETG is fine here; the real box needs V-0 PETG.
+Small pieces cut from the real box parts, to check fit before printing a whole box. Printed 2026-12-26; results below. `all-fit-tests.3mf` holds all eight on one plate with wall and infill settings, but Bambu Studio reported "invalid config, load geometry data only" (2026-12-25), so set them by hand: 0.2 mm layers, 5 walls, 40% infill, supports off for the whole plate is fine for fit tests. The STL files are the same pieces one by one, without settings. Ordinary PETG is fine here; the real box needs V-0 PETG.
+
+## Results (2026-12-26)
+
+| Piece | Result |
+|---|---|
+| Port turn | Pass. Designed 7 mm high; measured 6.83 mm beside a wall, 6.72 mm (top) and 6.46 mm (bottom) mid-slot. An earlier 5.93 mm reading was taken with calipers that weren't zeroed. No divider needed. |
+| Tweeter seat and clamp ring | Pass. The ring goes with its beveled outer edge facing away from the tweeter, leaving an even gap of about 0.5 mm. Not yet tested with inserts and screws. |
+| Woofer recess | Pass. |
+| Inlet panel | Pass, lying flat. Fuse drawer and fuses found. |
+| ADC standoffs | Not checked yet. |
+| Heat switch posts, RCA jack hole | Waiting for the parts. |
 
 ## How to lay the pieces
 

@@ -101,7 +101,7 @@ All main parts are in hand except the 15 V supplies, heat switches and RCA jacks
 
 - **PCM1808 boards need rework.** DSPi's wiring diagram shows this same purple module and calls out a known flaw: the two ceramic input capacitors cut everything above about 200 Hz and should be removed.
 - DSPi supports this board directly, so no separate receiver program is needed.
-- The box has a third 3D layout, and its fit-test prints are ready in `fit-tests/` but not printed yet. The waveguide is an untuned first shape. WinISD has not been run. No acoustic measurements yet.
+- The box has a third 3D layout, and most of its fit tests have passed (see `fit-tests/`). The waveguide is an untuned first shape. WinISD has not been run. No acoustic measurements yet.
 - **Corrected 2026-12-25:** the "−3 dB about 101 Hz" given here before was the box resonance (fc), not the −3 dB point. Hand calculation: at 1.5 L, Qtc 0.49, fc 101 Hz, −3 dB about 163 Hz. At 2.8 L (an earlier sealed layout), Qtc 0.43, fc 89 Hz, −3 dB about 171 Hz. Box volume barely moves it, so deeper bass needs DSPi EQ (at the cost of headroom) or a subwoofer. That is why the box is now ported.
 
 ## Supply voltage: 15 V (changed 2026-12-25)
@@ -153,14 +153,14 @@ From the model, datasheets and hand estimates. Nothing has been built or tested,
 4. **Woofer power.** Resolved 2026-12-25 by switching to the 15 V supply, which limits it to about 25 W in hardware. Keep a DSPi limit as well.
 5. **The inlet has three pins but no earth connection.** The back now carries a label saying so. Never attach metal parts to the mains side.
 
-Before first power: fit the thermal switch, find the inlet's fuse drawer, write and follow the mains procedure, and have someone qualified check the wiring.
+Before first power: fit the thermal switch, fit the inlet's fuse drawer with its 2 A slow-blow fuse, write and follow the mains procedure, and have someone qualified check the wiring.
 
 ## Open items, in order
 
 1. Bench bring-up of one speaker's electronics (`bench-bring-up.md`, stages 0, A, B), then the second set.
 2. Buy the missing small parts (see `parts-list.md`, "Missing parts").
-3. Part dimensions are collected in `part-dimensions.md`. Still to do: find the inlet's fuse drawer, print and check the pieces in `fit-tests/`, and measure the DAC's mounting-hole spacing.
-4. Box layout, third version (2026-12-25): ported, 130 wide × 170 deep × 230 tall outside, about 1.89 L net for the woofer, inner wall carrying the electronics, vented back cover. 3D model: [Studio monitor box](https://claude.ai/artifact/WaCVZmMSg1CFnqCbrsm8kR) (private to Cory), with a draft STEP copy in `box-model/`. The waveguide in it is a first shape, not tuned. **Don't print the whole box yet.** **Update, same day:** the heat switch now mounts by its ring on two posts above the amp (two M3 × 8 screws), and the back cover fits the Switchcraft 3501FPX. Eight fit-test prints are in `fit-tests/`; none has been printed yet.
+3. Part dimensions are collected in `part-dimensions.md`. Fit tests for the port, tweeter, woofer and inlet passed 2026-12-26. Still to do: check the ADC, heat switch and RCA pieces in `fit-tests/`, and measure the DAC's mounting-hole spacing.
+4. Box layout, third version (2026-12-25): ported, 130 wide × 170 deep × 230 tall outside, about 1.89 L net for the woofer, inner wall carrying the electronics, vented back cover. 3D model: [Studio monitor box](https://claude.ai/artifact/WaCVZmMSg1CFnqCbrsm8kR) (private to Cory), with a draft STEP copy in `box-model/`. The waveguide in it is a first shape, not tuned. **Don't print the whole box yet.** **Update, same day:** the heat switch now mounts by its ring on two posts above the amp (two M3 × 8 screws), and the back cover fits the Switchcraft 3501FPX. Eight fit-test prints are in `fit-tests/`, with results.
 5. WinISD run at the new volume.
 6. Waveguide design: throat matched to the ring diaphragm and clear of the phase plug, about 110 mm mouth, and a mounting method. The generator in `floorstanding-tower/cad/waveguide_gen.py` is a starting point.
 7. Enclosure CAD: airtight front box (gasket on the inner wall, sealed speaker-wire hole), vented rear cover, 1.5 mm panel for the inlet, enclosed mains wiring. Use flame-retardant (V0) PETG; PLA softens at about 60 °C.

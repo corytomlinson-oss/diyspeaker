@@ -77,7 +77,7 @@ From the 723W-BEL drawing (2024-02-28). Cory has the part; a quick fit test is s
 | Body depth, front of lip to back of body | 18.8, so about 15.8 behind the panel's front face |
 | Metal tabs, front of lip to tab ends | about 29 (scaled), so about 26 behind the panel's front face |
 | Space to reserve behind the panel | about 45, for push-on connectors and wire bends (estimate) |
-| Tabs | 4.8 wide |
+| Tabs | 4.8 wide, 0.83 thick (measured 2026-12-26) |
 
 Held by snap-in clips on the sides, no screws. Make the back wall 1.5 mm thick around the cutout, and leave clearance behind it for the clips to open.
 
