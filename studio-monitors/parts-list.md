@@ -86,10 +86,12 @@ Counted from the 3D model, 2026-12-26. The solder boards' screws are not include
 | M3 × 8 | 6 | 12 | Tray 4, heat switch 2 (straight into plastic) |
 | M3 × 6 | 4 | 8 | ADC board, straight into plastic |
 | M4 × 12 | 6 | 12 | Woofer |
-| M2.5 × 8 | 4 | 8 | Amp board, straight into plastic |
-| M2 × 6 | 4 | 8 | DAC board, straight into plastic |
+| M2 × 8 | 4 | 8 | Amp board, straight into plastic (M2 × 6 is the shortest to use). Changed from M2.5 on 2026-12-26. |
+| M2 washer, nylon | 4 | 8 | Under the amp screws: the board's holes are 2.8 mm |
+| M2 × 6 | 4 | 8 | DAC board, straight into plastic. M2 × 4 also works. |
+| M3 washer | 26 | 52 | Under heads that press on plastic, if using cap head screws |
 
-All pan head or button head, not countersunk.
+Pan, button or cap head, not countersunk. Cap heads were checked in the model and clear everything.
 
 ## Fallback ADC boards (only if the PCM1808 capacitor removal fails)
 

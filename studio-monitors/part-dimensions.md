@@ -47,7 +47,7 @@ From the quick reference guide (2025-03-04). Cory confirmed it matches the board
 |---|---|
 | Board | 84.1 × 50.8 (3.31" × 2") |
 | Mounting hole spacing | 76.2 × 43.9 (3" × 1.73") |
-| Mounting holes | Ø2.8 (0.11"). The guide's hole size suits M2.5; try M3 before relying on it. |
+| Mounting holes | Ø2.8 (0.11"). The guide's hole size suits M2.5. The box's posts are made for M2 × 8 with a nylon washer (2026-12-26). |
 | Volume knob past the board edge | about 19 (scaled). Less with the knob pulled off. |
 | Height at the tallest part (the large capacitors) | 22.5 (measured by Cory, 2026-12-25). Allow about 30 with standoffs and air space. |
 
