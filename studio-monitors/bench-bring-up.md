@@ -22,7 +22,7 @@ The purple module has a known design flaw, documented by the DSPi project: the t
 
 1. Download the latest stable `DSPi-RP2350-<version>.uf2` from the DSPi releases page (v1.1.6 at the time of writing; the 1.1.7 tags are betas). Get the matching [DSPi Console for Windows](https://github.com/WeebLabs/DSPi-Console-Windows/releases/tag/v1.1.6) too. It needs the .NET 10 Desktop Runtime.
 2. Hold BOOTSEL while plugging in the Pico 2. Drag the UF2 onto the `RP2350` drive. It restarts as a "Weeb Labs DSPi" audio device.
-3. Unplug USB and wire the DAC:
+3. Unplug USB. The DAC and Pico come with loose header pins: solder those on first, long ends pointing down, joints on the chip side. Solder one end pin, check the strip is straight, then do the rest. Start with a DAC, because it has fewer pins. Then wire the DAC:
 
 | DAC pin | Pico 2 | Physical pin |
 |---|---|---|

@@ -67,7 +67,7 @@ From the datasheet, ±1 mm. Every IRM-60 ST voltage uses this same case. Still t
 
 ## Power inlet: Qualtek 723W-BEL3BR51A
 
-From the 723W-BEL drawing (2024-02-28). Cory has the part; a quick fit test is still to do.
+From the 723W-BEL drawing (2024-02-28). Fit test passed 2026-12-26.
 
 | Dimension | mm |
 |---|---|
@@ -81,7 +81,7 @@ From the 723W-BEL drawing (2024-02-28). Cory has the part; a quick fit test is s
 
 Held by snap-in clips on the sides, no screws. Make the back wall 1.5 mm thick around the cutout, and leave clearance behind it for the clips to open.
 
-**Fuse holder:** a small drawer that slides into the middle slot and holds one 5 × 20 mm fuse. It was missing from the slot in a photo on 2026-12-25; find it before use.
+**Fuse holder:** a small drawer that slides into the middle slot and holds one 5 × 20 mm fuse. Found 2026-12-26.
 
 **Wiring note:** the drawing shows separate tabs for the inlet (L, N, E, fuse) and the switch (1A, 2A, 3B, 4B). They appear not to be joined inside, so short jumper wires are needed between them. Confirm with the meter, unplugged, when the mains procedure is written.
 
@@ -129,6 +129,16 @@ From the maker's R53 datasheet drawings.
 
 The posts suit a ring at 45° to the blades, as drawn. A ring fixed at 90° or at the opposite 45° won't fit.
 
-## Fit test
+## Solder boards: EPLZON pack (5 large, 2 mini)
 
-Print a 1.5 mm thick test plate with the inlet cutout before printing a whole box.
+Sizes from sellers' listings for the same pack, 2026-12-26. Due about 2026-12-30.
+
+| Dimension | Large | Mini |
+|---|---|---|
+| Board | 88.9 × 52.1 | 50.8 × 38.1 |
+| Mounting hole spacing | **to measure** | **to measure** |
+| Mounting hole size | Ø3.2 or Ø2.2 (listings don't say which board) | same |
+
+## Fit tests
+
+Results are in `fit-tests/README.md`.

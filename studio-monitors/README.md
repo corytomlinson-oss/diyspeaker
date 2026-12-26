@@ -61,7 +61,7 @@ The tweeter is locked in for a baffle-mounted waveguide. It ships without a face
 
 For the pair: roughly $222 to $252 before shipping and tax. The tweeter switch to the XT25SC40-04 added $7 per speaker. An earlier version of this table counted the MAC-04 woofer twice, so the total was overstated by about $20 per speaker. This corrects it. The filament and misc. line is an estimate.
 
-## Measurement gear (to purchase)
+## Measurement gear
 
 - **Calibrated measurement mic:** miniDSP UMIK-1, about $140 from Parts Express with free shipping (before a 15% coupon). miniDSP lists it at $79, but shipping (about $30) and a tariff (about $20) bring the direct price to about the same. Each unit has its own calibration file, downloaded by serial number; use the 0-degree file. Purchased; calibration files are in `measurements/umik-1/`. Thread is 3/8"-16 for a standard mic stand.
 - **3.5 mm to RCA cable:** carries REW's test signals from the computer's headphone or line output to the speaker's RCA input.
@@ -95,9 +95,15 @@ Use this only if the PCM1808 capacitor removal fails, or for a quick proof of co
 
 Not tested yet.
 
-## Status (2026-12-25)
+## Status (2026-12-26)
 
-All main parts are in hand except the 15 V supplies, heat switches and RCA jacks, which are being ordered from Digi-Key (see `parts-list.md`). Both Pico 2 boards run DSPi v1.1.6, with output slot 0 set to I2S and saved to a preset (board 1's ID is 7CF5702A). Jumper wires, soldering supplies, and small parts are on order. **Next step: wire the first DAC (`bench-bring-up.md`, stage A, step 3).** Stage 0 can be done any time before stage B.
+- **In hand:** drivers, amps, Pico 2s, DACs, ADCs, 5 V converters, mains inlets and fuses. (A missing fuse drawer was found 2026-12-26; check that both inlets have one.)
+- **Ordered:** filament (PC FR and PETG) and glue; jumper wires; solder, flux and solder boards (due about 2026-12-30).
+- **To confirm as ordered:** the Digi-Key parts (15 V supplies, heat switches, RCA jacks, push-on connectors), heat-set inserts, screws, header strips and screw terminals. See `parts-list.md`.
+- **Electronics:** both Pico 2 boards run DSPi v1.1.6, with output slot 0 set to I2S and saved to a preset (board 1's ID is 7CF5702A). The Pico and DAC boards came with loose header pins, so those must be soldered first.
+- **Box:** five of the eight fit tests have passed (port, tweeter, woofer, inlet, ADC).
+
+**Next steps:** measure the solder boards' mounting holes and finish the tray, solder the header pins on one DAC and one Pico, then wire the first DAC (`bench-bring-up.md`, stage A, step 3).
 
 - **PCM1808 boards need rework.** DSPi's wiring diagram shows this same purple module and calls out a known flaw: the two ceramic input capacitors cut everything above about 200 Hz and should be removed.
 - DSPi supports this board directly, so no separate receiver program is needed.
@@ -169,9 +175,9 @@ Repeat the inlet, heat switch, RCA and ADC fit tests in PC FR before printing th
 ## Open items, in order
 
 1. Bench bring-up of one speaker's electronics (`bench-bring-up.md`, stages 0, A, B), then the second set.
-2. Buy the missing small parts (see `parts-list.md`, "Missing parts").
+2. Buy the missing small parts (see `parts-list.md`, "Missing parts" and "Fasteners").
 3. Part dimensions are collected in `part-dimensions.md`. Fit tests for the port, tweeter, woofer, inlet and ADC passed 2026-12-26. Still to do: check the heat switch and RCA pieces in `fit-tests/`, and measure the solder boards' mounting holes. The tray's ADC and DAC posts now match the real boards.
-4. Box layout, third version (2026-12-25): ported, 130 wide × 170 deep × 230 tall outside, about 1.89 L net for the woofer, inner wall carrying the electronics, vented back cover. 3D model: [Studio monitor box](https://claude.ai/artifact/WaCVZmMSg1CFnqCbrsm8kR) (private to Cory), with a draft STEP copy in `box-model/`. The waveguide in it is a first shape, not tuned. **Don't print the whole box yet.** **Update, same day:** the heat switch now mounts by its ring on two posts above the amp (two M3 × 8 screws), and the back cover fits the Switchcraft 3501FPX. Eight fit-test prints are in `fit-tests/`, with results.
+4. Box layout, third version (2026-12-25): ported, 130 wide × 170 deep × 230 tall outside, about 1.89 L net for the woofer, inner wall carrying the electronics, vented back cover. 3D model: [Studio monitor box](https://claude.ai/artifact/WaCVZmMSg1CFnqCbrsm8kR) (private to Cory), with a draft STEP copy in `box-model/`. The waveguide in it is a first shape, not tuned. **Don't print the whole box yet.** The heat switch mounts by its ring on two posts above the amp (two M3 × 8 screws), and the back cover fits the Switchcraft 3501FPX. Eight fit-test prints are in `fit-tests/`, with results.
 5. WinISD run at the new volume.
 6. Waveguide design: throat matched to the ring diaphragm and clear of the phase plug, about 110 mm mouth, and a mounting method. The generator in `floorstanding-tower/cad/waveguide_gen.py` is a starting point.
 7. Enclosure CAD: airtight front box (gasket on the inner wall, sealed speaker-wire hole), vented rear cover, 1.5 mm panel for the inlet, enclosed mains wiring. Flame-retardant PC for the parts around the electronics, ordinary PETG for the front box (see "Print materials"). PLA softens at about 60 °C, so never use it.
