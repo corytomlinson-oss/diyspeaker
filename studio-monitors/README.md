@@ -97,9 +97,9 @@ Not tested yet.
 
 ## Status (2026-12-26)
 
-- **In hand:** drivers, amps, Pico 2s, DACs, ADCs, 5 V converters, mains inlets and fuses. (A missing fuse drawer was found 2026-12-26; check that both inlets have one.)
-- **Ordered:** filament (PC FR and PETG) and glue; jumper wires; solder, flux and solder boards (due about 2026-12-30).
-- **To confirm as ordered:** the Digi-Key parts (15 V supplies, heat switches, RCA jacks, push-on connectors), heat-set inserts, screws, header strips and screw terminals. See `parts-list.md`.
+- **In hand:** drivers, amps, Pico 2s, DACs, ADCs, 5 V converters, mains inlets with fuse drawers, and fuses.
+- **Ordered:** 15 V supplies, heat switches, RCA jacks, all screws and inserts, filament (PC FR and PETG) and glue, jumper wires, and solder, flux and solder boards (due about 2026-12-30).
+- **Still to get:** push-on connectors (hardware store), screw terminals, header strips, signal wire. See `parts-list.md`.
 - **Electronics:** both Pico 2 boards run DSPi v1.1.6, with output slot 0 set to I2S and saved to a preset (board 1's ID is 7CF5702A). The Pico and DAC boards came with loose header pins, so those must be soldered first.
 - **Box:** five of the eight fit tests have passed (port, tweeter, woofer, inlet, ADC).
 
